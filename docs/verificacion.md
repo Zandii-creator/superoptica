@@ -199,3 +199,74 @@ Medido con `performance.getEntriesByType('resource')` más el documento:
 
 Los productos de ejemplo usados para revisar tarjetas y ficha se borraron después de la prueba
 (`products=0`). La aprobación del jefe y el despliegue quedan pendientes.
+
+## Ajuste de superficies y unión hero-banda (23 de noviembre de 2026)
+
+- **Cambio:** `refine-blue-surfaces`, rama local `feat/blue-redesign`.
+- **Alcance:** solo presentación; no se tocó base de datos ni cPanel y todavía no se ha desplegado.
+- **Objetivo:** que el hero y la banda de servicios se lean como un mismo material con dos
+  intensidades y que los fondos claros dejen el blanco puro sin afectar las fotos de producto.
+
+### Tokens finales
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-surface` | `#f8fafd` | fondo de página y tarjetas `.surface` |
+| `--color-mist` | `#eef4fb` | banda de tienda, pie y contacto |
+| `--color-photo` | `#ffffff` | contenedor de foto en tarjeta, galería y miniaturas |
+| `--color-band` | `#04101f` | base de la banda de servicios y final del fundido |
+| `--seam-fade` | `6rem` | altura del fundido inferior del hero |
+
+La banda usa `frame band` (sin `border-y` ni capas `fx-*`) y el hero del Home usa
+`page-hero--home`, cuyo `::after` funde los últimos `6rem` hacia `--color-band`. El resto de
+detalles pequeños (botones claros, foco, chips `brand-soft`, sellos) conserva su color.
+
+Contraste comprobado sobre `--color-surface`: navy 14,72:1, slate-600 7,25:1 y marca 5,64:1.
+Sobre `--color-band`, blanco y sky superan 11:1.
+
+### Reversión
+
+Bloque `/* Unión temporal hero-banda */` en `resources/css/app.css`:
+
+1. `--seam-fade: 0` retira el fundido y mantiene el resto igual.
+2. Quitar la clase `band` del marcado devuelve la banda al tratamiento anterior.
+3. Restaurar los tokens de superficie si se quiere volver al blanco puro.
+
+### Verificación
+
+| Comprobación | Comando | Resultado |
+|---|---|---|
+| Suite completa | `php artisan test` | **156 pruebas, 728 aserciones — en verde** |
+| Formato | `php vendor/bin/pint --test` | Sin diferencias |
+| Assets | `npm run build` | Compilado sin errores |
+| Accesibilidad | Lighthouse en `/`, `/catalogo`, `/servicios`, `/tienda` | **100 / 100** en las cuatro páginas |
+| Buenas prácticas | Lighthouse | **100 / 100** |
+| SEO | Lighthouse | **100 / 100** |
+| Peso de la portada | Informe de red | **210 382 B (~205 KB)** (límite: 500 KB) |
+
+### Peso de la portada
+
+| Recurso | Bytes |
+|---|---|
+| Documento HTML | 17 182 |
+| CSS compilado | 63 437 |
+| JavaScript | 59 219 |
+| Inter (WOFF2 variable) | 48 256 |
+| Space Grotesk (WOFF2 variable) | 22 288 |
+| **Total** | **210 382 (~205 KB)** |
+
+### Comprobaciones manuales en navegador
+
+- **1280 px:** la unión no dibuja costura; el hero se funde al tono de la banda y esta se percibe
+  un paso más profunda, sin aurora, orbes ni polvo. Con y sin `--force-prefers-reduced-motion` el
+  resultado estático es el mismo (el fundido no anima).
+- **Con productos destacados:** el hero mantiene su fundido, la sección blanca de destacados queda
+  entre ambos bloques y la banda conserva el estilo nuevo, como estaba previsto.
+- **360 px:** medidas en un marco de 360 px reales; `scrollWidth` coincide con el ancho del
+  contenido en `/`, `/catalogo`, `/servicios`, `/tienda` y la ficha, sin desplazamiento horizontal.
+- **Zonas de producto:** la tarjeta y la galería usan `bg-photo` (#ffffff); el resto de superficies
+  grandes usa el tono suave.
+
+Los productos de ejemplo usados para revisar el caso con destacados se borraron después de la
+prueba (`products=0`). La aprobación del jefe y el despliegue quedan pendientes.
+

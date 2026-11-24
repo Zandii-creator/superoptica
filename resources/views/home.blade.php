@@ -1,5 +1,5 @@
 <x-layout :settings="$settings" :title="$title" :description="$description" :canonical="$canonical" :json-ld="$jsonLd">
-    <section class="page-hero">
+    <section class="page-hero page-hero--home">
         <div class="fx-aurora pointer-events-none" aria-hidden="true"></div>
         <div class="fx-orbs pointer-events-none" aria-hidden="true">
             <span></span>
@@ -86,7 +86,7 @@
     @endif
 
     @if ($services->isNotEmpty())
-        <section id="servicios" class="frame border-y border-white/10">
+        <section id="servicios" class="frame band">
             <div class="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6">
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>

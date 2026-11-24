@@ -4,7 +4,7 @@
 @endphp
 
 <div>
-    <div class="grid aspect-square place-items-center overflow-hidden rounded-2xl border border-line bg-white">
+    <div class="grid aspect-square place-items-center overflow-hidden rounded-2xl border border-line bg-photo">
         @if ($main)
             <img
                 src="{{ $main->hasGeneratedConversion('detail') ? $main->getUrl('detail') : $main->getUrl() }}"
@@ -40,7 +40,7 @@
                         wire:click="selectMedia({{ $image->id }})"
                         aria-pressed="{{ $main?->id === $image->id ? 'true' : 'false' }}"
                         aria-label="Ver imagen {{ $loop->iteration }} de {{ $product->displayName() }}"
-                        class="block w-full overflow-hidden rounded-xl border-2 bg-white p-1 transition {{ $main?->id === $image->id ? 'border-brand' : 'border-transparent hover:border-line' }}"
+                        class="block w-full overflow-hidden rounded-xl border-2 bg-photo p-1 transition {{ $main?->id === $image->id ? 'border-brand' : 'border-transparent hover:border-line' }}"
                     >
                         <img
                             src="{{ $image->hasGeneratedConversion('thumb') ? $image->getUrl('thumb') : $image->getUrl() }}"

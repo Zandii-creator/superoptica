@@ -47,6 +47,31 @@ class ProductSurfaceTest extends TestCase
         $this->assertStringNotContainsString('fx-', $card[0], 'La tarjeta de producto no debe llevar efectos.');
     }
 
+    public function test_the_light_surfaces_are_soft_and_photos_stay_pure_white(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+
+        $this->assertMatchesRegularExpression('/--color-surface:\s*#(?!ffffff)[0-9a-fA-F]{6}/', $css);
+        $this->assertMatchesRegularExpression('/--color-mist:\s*#(?!ffffff)[0-9a-fA-F]{6}/', $css);
+        $this->assertMatchesRegularExpression('/--color-photo:\s*#ffffff/', $css);
+    }
+
+    public function test_product_photo_areas_use_the_photo_token(): void
+    {
+        $card = file_get_contents(resource_path('views/components/product-card.blade.php'));
+        $gallery = file_get_contents(resource_path('views/livewire/product-gallery.blade.php'));
+
+        $this->assertStringContainsString('bg-photo', $card);
+        $this->assertStringNotContainsString('bg-white', $card);
+
+        $this->assertGreaterThanOrEqual(
+            2,
+            substr_count($gallery, 'bg-photo'),
+            'La galería no usa bg-photo en la imagen principal y las miniaturas.'
+        );
+        $this->assertStringNotContainsString('bg-white', $gallery);
+    }
+
     public function test_prices_are_rendered_on_the_light_surface_in_cup(): void
     {
         $product = Product::factory()->create([

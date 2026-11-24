@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Service;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
@@ -32,6 +33,18 @@ class AmbientEffectsTest extends TestCase
                 );
             }
         }
+    }
+
+    public function test_the_services_band_stays_out_of_the_ambient_layers(): void
+    {
+        Service::factory()->create();
+
+        $html = $this->get('/')->assertOk()->getContent();
+
+        preg_match('/<section[^>]*id="servicios"[\s\S]*?<\/section>/', $html, $band);
+
+        $this->assertNotEmpty($band, 'No se encontró la banda de servicios.');
+        $this->assertStringNotContainsString('fx-', $band[0], 'La banda de servicios no debe repetir los efectos del hero.');
     }
 
     public function test_the_ambient_layers_move_slowly_and_shrink_on_small_screens(): void

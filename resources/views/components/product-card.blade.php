@@ -7,7 +7,7 @@
 @endphp
 
 <article class="surface group relative flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/10">
-    <div class="grid aspect-[4/3] place-items-center bg-white">
+    <div class="grid aspect-[4/3] place-items-center bg-photo">
         @if ($cover)
             <img
                 src="{{ $cover }}"
