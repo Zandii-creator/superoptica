@@ -139,3 +139,63 @@ de `/admin` está confirmado en producción el 20/11/2026. El cambio puede archi
 Toda actualización futura sigue el flujo de `docs/despliegue.md`: nuevo zip, extracción
 sobre las carpetas existentes, borrado de `bootstrap/cache/*.php` y `migrate`/`optimize`
 por cron puntual.
+
+## Prueba de estilo azul profundo (23 de noviembre de 2026)
+
+- **Cambio:** `add-blue-futuristic-style`, rama local `feat/blue-redesign`.
+- **Alcance:** solo presentación; no se tocó base de datos ni cPanel y todavía no se ha desplegado.
+- **Decisión de estilo:** marcos y portada en azul profundo con gradientes y partículas, superficies de lectura claras.
+
+| Comprobación | Comando | Resultado |
+|---|---|---|
+| Suite completa | `php artisan test` | **151 pruebas, 686 aserciones — en verde** |
+| Formato | `php vendor/bin/pint --test` | Sin diferencias |
+| Assets | `npm run build` | Compilado sin errores |
+| OpenSpec | `openspec validate add-blue-futuristic-style --strict` | Cambio válido |
+| Accesibilidad | Lighthouse en `/`, `/catalogo`, `/servicios`, `/tienda` | **100 / 100** en las cuatro páginas |
+| Buenas prácticas | Lighthouse | **100 / 100** |
+| SEO | Lighthouse | **100 / 100** |
+| Peso de la portada | Informe de red | **211 459 B (~207 KB)** (límite: 500 KB) |
+
+### Lighthouse
+
+| Página | Accesibilidad | Buenas prácticas | SEO |
+|---|---|---|---|
+| `/` | 100 | 100 | 100 |
+| `/catalogo` | 100 | 100 | 100 |
+| `/servicios` | 100 | 100 | 100 |
+| `/tienda` | 100 | 100 | 100 |
+
+En la primera pasada Lighthouse detectó `text-slate-500` sobre el nuevo fondo `#f3f7fd` (4,43:1); se
+oscureció a `text-slate-600` en el pie y en la sección de contacto de la tienda y la auditoría quedó limpia.
+
+### Peso de la portada
+
+Medido con `performance.getEntriesByType('resource')` más el documento:
+
+| Recurso | Bytes |
+|---|---|
+| Documento HTML | 17 486 |
+| CSS compilado | 63 310 |
+| JavaScript | 59 519 |
+| Inter (WOFF2 variable) | 48 556 |
+| Space Grotesk (WOFF2 variable) | 22 588 |
+| **Total** | **211 459 (~207 KB)** |
+
+### Comprobaciones manuales en navegador
+
+- **Movimiento reducido:** captura con `--force-prefers-reduced-motion`; la página queda quieta
+  (aurora, orbes y polvo sin animar) y todo el contenido sigue visible.
+- **360 px:** medidas en un marco de 360 px reales; `scrollWidth` es 360 en `/`, `/catalogo`,
+  `/servicios`, `/tienda` y en la ficha de producto. Solo la capa decorativa `fx-aurora` sobresale
+  de su contenedor y queda recortada por `overflow: hidden`.
+- **Sin JavaScript:** el catálogo se renderiza completo y el formulario de búsqueda por `GET`
+  devuelve resultados (`/catalogo?q=82278` → una tarjeta). La búsqueda en vivo es solo una mejora.
+- **Teclado:** el primer `Tab` alcanza «Saltar al contenido»; el recorrido pasa por el logotipo,
+  los cuatro enlaces de navegación, las llamadas a la acción y el pie, con anillo de foco visible
+  (blanco sobre azul, azul de marca sobre superficie clara).
+- **Intensidad de efectos:** valores finales `--fx-opacity: 0.45`, `--fx-dust-opacity: 0.35`,
+  `--fx-blur: 64px`. En pantallas menores de 640 px queda un solo orbe y se oculta el polvo.
+
+Los productos de ejemplo usados para revisar tarjetas y ficha se borraron después de la prueba
+(`products=0`). La aprobación del jefe y el despliegue quedan pendientes.

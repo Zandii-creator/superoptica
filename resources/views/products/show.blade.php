@@ -5,16 +5,18 @@
     :canonical="$canonical"
     :json-ld="$jsonLd"
 >
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <nav aria-label="Ruta de navegación" class="text-sm text-slate-500">
-            <a href="{{ route('home') }}" class="underline-offset-4 hover:text-brand hover:underline">Inicio</a>
+    <x-page-hero :title="$product->displayName()">
+        <x-slot:breadcrumb>
+            <a href="{{ route('home') }}" class="underline-offset-4 hover:text-white hover:underline">Inicio</a>
             <span aria-hidden="true"> / </span>
-            <a href="{{ route('catalog.index') }}" class="underline-offset-4 hover:text-brand hover:underline">Catálogo</a>
+            <a href="{{ route('catalog.index') }}" class="underline-offset-4 hover:text-white hover:underline">Catálogo</a>
             <span aria-hidden="true"> / </span>
-            <span aria-current="page" class="text-slate-700">{{ $product->displayName() }}</span>
-        </nav>
+            <span aria-current="page" class="text-white">{{ $product->displayName() }}</span>
+        </x-slot:breadcrumb>
+    </x-page-hero>
 
-        <div class="mt-6 grid gap-10 md:grid-cols-2">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div class="grid gap-10 md:grid-cols-2">
             <div>
                 <livewire:product-gallery :product="$product" />
             </div>
@@ -27,10 +29,6 @@
                     @endif
                 </p>
 
-                <h1 class="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
-                    {{ $product->displayName() }}
-                </h1>
-
                 <p class="mt-4 text-2xl font-semibold text-navy">
                     {{ \App\Support\Price::from($product->referencePrice()) }}
                 </p>
@@ -42,7 +40,7 @@
 
                 <livewire:product-variant-selector :product="$product" />
 
-                <dl class="mt-6 divide-y divide-slate-100 rounded-2xl border border-slate-200">
+                <dl class="mt-6 divide-y divide-line rounded-2xl border border-line">
                     <div class="flex justify-between gap-4 px-4 py-3 text-sm">
                         <dt class="text-slate-500">Marca</dt>
                         <dd class="font-medium text-navy">{{ $product->brand?->name }}</dd>

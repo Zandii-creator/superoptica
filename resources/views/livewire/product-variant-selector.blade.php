@@ -16,12 +16,12 @@
                             type="button"
                             wire:click="selectVariant({{ $option->id }})"
                             aria-pressed="{{ $selectedVariantId === $option->id ? 'true' : 'false' }}"
-                            class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition {{ $selectedVariantId === $option->id ? 'border-brand bg-brand-soft font-medium text-brand-dark' : 'border-slate-200 bg-white text-slate-700 hover:border-brand/50' }}"
+                            class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition {{ $selectedVariantId === $option->id ? 'border-brand bg-brand-soft font-medium text-brand-dark' : 'border-line bg-surface text-slate-700 hover:border-brand/50' }}"
                         >
                             @if ($option->color_hex)
                                 <span
                                     aria-hidden="true"
-                                    class="h-4 w-4 rounded-full border border-slate-300"
+                                    class="h-4 w-4 rounded-full border border-line"
                                     style="background-color: {{ $option->color_hex }}"
                                 ></span>
                             @endif
