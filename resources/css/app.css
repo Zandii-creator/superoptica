@@ -31,11 +31,292 @@
     --color-brand: #0b5fd0;
     --color-brand-dark: #084a9e;
     --color-brand-soft: #e8f1fd;
+
+    --color-abyss: #05142a;
+    --color-band: #04101f;
+    --color-azure: #2f7bff;
+    --color-sky: #9ad2ff;
+    --color-mist: #eef4fb;
+    --color-surface: #f8fafd;
+    --color-photo: #ffffff;
+    --color-line: #dbe6f4;
+    --color-focus-light: #ffffff;
+}
+
+/*
+ * Perilla única de intensidad de los efectos ambientales.
+ * Si la portada se siente cargada, se bajan estos tres números.
+ */
+:root {
+    --fx-opacity: 0.45;
+    --fx-dust-opacity: 0.35;
+    --fx-blur: 64px;
+}
+
+/*
+ * Unión temporal hero-banda.
+ * Reversión: poner --seam-fade: 0 retira el fundido y quitar la clase .band
+ * del marcado devuelve la banda al tratamiento anterior.
+ */
+:root {
+    --seam-fade: 6rem;
 }
 
 @layer base {
     :focus-visible {
         outline: 2px solid var(--color-brand);
         outline-offset: 2px;
+    }
+
+    .frame :focus-visible,
+    .page-hero :focus-visible {
+        outline-color: var(--color-focus-light);
+        outline-offset: 3px;
+    }
+}
+
+@layer components {
+    .frame,
+    .page-hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background-color: var(--color-abyss);
+        background-image:
+            radial-gradient(90% 140% at 0% 0%, rgba(47, 123, 255, 0.32), transparent 62%),
+            radial-gradient(70% 110% at 100% 0%, rgba(154, 210, 255, 0.18), transparent 60%),
+            linear-gradient(135deg, #05142a 0%, #0b2545 52%, #0a3a7d 100%);
+        color: #ffffff;
+    }
+
+    .surface {
+        border: 1px solid var(--color-line);
+        border-radius: 1rem;
+        background-color: var(--color-surface);
+    }
+
+    /*
+     * Unión temporal hero-banda: la banda continúa el material del hero,
+     * un paso más profundo y sin repetir las capas ambientales.
+     */
+    .page-hero--home::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 5;
+        height: var(--seam-fade);
+        background-image: linear-gradient(to bottom, transparent, var(--color-band));
+        pointer-events: none;
+    }
+
+    .frame.band {
+        background-color: var(--color-band);
+        background-image: radial-gradient(80% 120% at 0% 0%, rgba(47, 123, 255, 0.12), transparent 62%);
+    }
+
+    .hairline {
+        height: 1px;
+        width: 100%;
+        background-image: linear-gradient(90deg, transparent, rgba(154, 210, 255, 0.6), transparent);
+    }
+
+    .seal-ring {
+        background-image: conic-gradient(
+            from 150deg,
+            var(--color-sky),
+            var(--color-azure) 35%,
+            var(--color-brand) 60%,
+            var(--color-sky)
+        );
+    }
+
+    .btn-primary,
+    .btn-light,
+    .btn-ghost,
+    .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.75rem;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        line-height: 1.25rem;
+        transition:
+            background-color 200ms ease,
+            border-color 200ms ease,
+            color 200ms ease;
+    }
+
+    .btn-primary {
+        background-color: var(--color-brand);
+        color: #ffffff;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--color-brand-dark);
+    }
+
+    .btn-light {
+        background-color: #ffffff;
+        color: var(--color-navy);
+    }
+
+    .btn-light:hover {
+        background-color: var(--color-sky);
+    }
+
+    .btn-ghost {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background-color: transparent;
+        color: #ffffff;
+    }
+
+    .btn-ghost:hover {
+        border-color: rgba(255, 255, 255, 0.75);
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-outline {
+        border: 1px solid rgba(11, 95, 208, 0.28);
+        background-color: var(--color-surface);
+        color: var(--color-brand);
+    }
+
+    .btn-outline:hover {
+        border-color: var(--color-brand);
+        background-color: var(--color-brand-soft);
+    }
+
+    /* Capas decorativas: siempre detrás del contenido y sin capturar eventos. */
+    .fx-aurora {
+        position: absolute;
+        inset: -20%;
+        background-image:
+            radial-gradient(38% 42% at 18% 22%, rgba(47, 123, 255, 0.55), transparent 68%),
+            radial-gradient(32% 38% at 82% 12%, rgba(154, 210, 255, 0.34), transparent 70%),
+            radial-gradient(46% 50% at 72% 88%, rgba(11, 95, 208, 0.55), transparent 72%);
+        filter: blur(6px);
+        opacity: var(--fx-opacity);
+    }
+
+    .fx-orbs {
+        position: absolute;
+        inset: 0;
+        opacity: var(--fx-opacity);
+    }
+
+    .fx-orbs span {
+        position: absolute;
+        display: block;
+        border-radius: 9999px;
+        background-image: radial-gradient(
+            circle at 35% 30%,
+            rgba(190, 228, 255, 0.95),
+            rgba(47, 123, 255, 0.35) 45%,
+            transparent 72%
+        );
+        filter: blur(var(--fx-blur));
+        animation: fx-drift 26s ease-in-out infinite alternate;
+        will-change: transform;
+    }
+
+    .fx-orbs span:nth-child(1) {
+        top: -5rem;
+        left: -4rem;
+        height: 18rem;
+        width: 18rem;
+    }
+
+    .fx-orbs span:nth-child(2) {
+        right: -3rem;
+        top: 12%;
+        height: 14rem;
+        width: 14rem;
+        animation-delay: -8s;
+    }
+
+    .fx-orbs span:nth-child(3) {
+        bottom: -6rem;
+        left: 38%;
+        height: 16rem;
+        width: 16rem;
+        animation-delay: -16s;
+    }
+
+    .fx-dust {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        opacity: var(--fx-dust-opacity);
+    }
+
+    .fx-dust::before {
+        content: '';
+        position: absolute;
+        inset: -50%;
+        background-image:
+            radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.4px),
+            radial-gradient(rgba(154, 210, 255, 0.75) 1px, transparent 1.6px);
+        background-size:
+            120px 120px,
+            180px 180px;
+        background-position:
+            0 0,
+            60px 90px;
+        animation: fx-pan 120s linear infinite;
+        will-change: transform;
+    }
+}
+
+@keyframes fx-drift {
+    from {
+        transform: translate3d(-12px, 10px, 0) scale(1);
+    }
+
+    to {
+        transform: translate3d(14px, -16px, 0) scale(1.08);
+    }
+}
+
+@keyframes fx-pan {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-360px, -360px, 0);
+    }
+}
+
+@media (max-width: 639px) {
+    .fx-orbs span:nth-child(n + 2) {
+        display: none;
+    }
+
+    .fx-dust {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-aurora,
+    .fx-orbs,
+    .fx-dust {
+        animation: none !important;
+    }
+
+    .fx-orbs span,
+    .fx-dust::before {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

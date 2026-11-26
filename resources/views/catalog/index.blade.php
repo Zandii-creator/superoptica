@@ -4,27 +4,25 @@
     :description="$description"
     :canonical="$canonical"
 >
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <nav aria-label="Ruta de navegación" class="text-sm text-slate-500">
-            <a href="{{ route('home') }}" class="underline-offset-4 hover:text-brand hover:underline">Inicio</a>
+    <x-page-hero
+        title="Catálogo"
+        intro="Espejuelos, monturas, lentes de contacto y líquidos disponibles en nuestra tienda de Ciego de Ávila. Filtra por marca, tipo o material para encontrar el modelo que buscas."
+    >
+        <x-slot:breadcrumb>
+            <a href="{{ route('home') }}" class="underline-offset-4 hover:text-white hover:underline">Inicio</a>
             <span aria-hidden="true"> / </span>
-            <span aria-current="page" class="text-slate-700">Catálogo</span>
-        </nav>
+            <span aria-current="page" class="text-white">Catálogo</span>
+        </x-slot:breadcrumb>
 
-        <header class="mt-4 max-w-3xl">
-            <h1 class="font-display text-3xl font-bold text-navy sm:text-4xl">Catálogo</h1>
-            <p class="mt-3 text-base leading-relaxed text-slate-600">
-                Espejuelos, monturas, lentes de contacto y líquidos disponibles en nuestra tienda de Ciego de Ávila.
-                Filtra por marca, tipo o material para encontrar el modelo que buscas.
-            </p>
-            <p class="mt-3 text-sm font-medium text-slate-500">{{ $settings->currency_notice }}</p>
-        </header>
+        <p class="mt-3 text-sm font-medium text-sky/80">{{ $settings->currency_notice }}</p>
+    </x-page-hero>
 
-        <div class="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div class="grid gap-8 lg:grid-cols-[280px_1fr]">
             <aside class="space-y-5" aria-label="Búsqueda y filtros">
                 <livewire:catalog-search :active-filters="$queryFilters" />
 
-                <form method="GET" action="{{ route('catalog.index') }}" class="rounded-2xl border border-slate-200 bg-white p-5">
+                <form method="GET" action="{{ route('catalog.index') }}" class="surface p-5">
                     @if ($search !== '')
                         <input type="hidden" name="q" value="{{ $search }}">
                     @endif
@@ -39,7 +37,7 @@
                             <select
                                 id="filtro-marca"
                                 name="marca"
-                                class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                                class="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
                             >
                                 <option value="">Todas las marcas</option>
                                 @foreach ($brands as $option)
@@ -55,7 +53,7 @@
                             <select
                                 id="filtro-tipo"
                                 name="tipo"
-                                class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                                class="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
                             >
                                 <option value="">Todos los tipos</option>
                                 @foreach ($types as $option)
@@ -71,7 +69,7 @@
                             <select
                                 id="filtro-genero"
                                 name="genero"
-                                class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                                class="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
                             >
                                 <option value="">Todos</option>
                                 @foreach ($genders as $option)
@@ -87,7 +85,7 @@
                             <select
                                 id="filtro-material"
                                 name="material"
-                                class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                                class="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
                             >
                                 <option value="">Todos los materiales</option>
                                 @foreach ($materials as $option)
@@ -103,7 +101,7 @@
                             <select
                                 id="filtro-forma"
                                 name="forma"
-                                class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                                class="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
                             >
                                 <option value="">Todas las formas</option>
                                 @foreach ($shapes as $option)
@@ -156,7 +154,7 @@
                 </p>
 
                 @if ($products->isEmpty())
-                    <div class="mt-6 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+                    <div class="mt-6 rounded-2xl border border-dashed border-line bg-mist p-8 text-center">
                         @if ($activeFilters !== [])
                             <h2 class="font-display text-xl font-semibold text-navy">
                                 No encontramos espejuelos con esos filtros
@@ -188,7 +186,7 @@
                             @if ($settings->whatsapp_number)
                                 <a
                                     href="{{ \App\Support\WhatsApp::link('Hola, quiero información sobre los espejuelos disponibles.') }}"
-                                    class="inline-flex items-center justify-center rounded-xl border border-navy/15 bg-white px-5 py-2.5 text-sm font-semibold text-navy transition hover:border-brand hover:text-brand"
+                                    class="btn-outline text-sm"
                                     rel="noopener"
                                     target="_blank"
                                 >

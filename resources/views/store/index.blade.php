@@ -4,23 +4,20 @@
     :description="$description"
     :canonical="$canonical"
 >
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <nav aria-label="Ruta de navegación" class="text-sm text-slate-500">
-            <a href="{{ route('home') }}" class="underline-offset-4 hover:text-brand hover:underline">Inicio</a>
+    <x-page-hero
+        title="Visítanos en Ciego de Ávila"
+        intro="Estamos en el centro de la ciudad. Puedes venir a probarte las monturas, consultar por un servicio o escribirnos antes de pasar."
+    >
+        <x-slot:breadcrumb>
+            <a href="{{ route('home') }}" class="underline-offset-4 hover:text-white hover:underline">Inicio</a>
             <span aria-hidden="true"> / </span>
-            <span aria-current="page" class="text-slate-700">Tienda</span>
-        </nav>
+            <span aria-current="page" class="text-white">Tienda</span>
+        </x-slot:breadcrumb>
+    </x-page-hero>
 
-        <header class="mt-4 max-w-3xl">
-            <h1 class="font-display text-3xl font-bold text-navy sm:text-4xl">Visítanos en Ciego de Ávila</h1>
-            <p class="mt-3 text-base leading-relaxed text-slate-600">
-                Estamos en el centro de la ciudad. Puedes venir a probarte las monturas, consultar por un
-                servicio o escribirnos antes de pasar.
-            </p>
-        </header>
-
-        <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_1fr]">
-            <section aria-labelledby="direccion" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div class="grid gap-8 lg:grid-cols-[1fr_1fr]">
+            <section aria-labelledby="direccion" class="surface rounded-3xl p-6 sm:p-8">
                 <h2 id="direccion" class="font-display text-xl font-semibold text-navy">Dirección</h2>
 
                 <address class="mt-3 not-italic text-base leading-relaxed text-slate-700">
@@ -40,7 +37,7 @@
                 <div
                     role="img"
                     aria-label="Referencia de ubicación de la tienda"
-                    class="relative mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-brand-soft/60"
+                    class="relative mt-6 overflow-hidden rounded-2xl border border-line bg-brand-soft/60"
                 >
                     <div class="absolute inset-0" aria-hidden="true">
                         <div class="h-full w-full bg-[linear-gradient(to_right,rgba(11,37,69,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,37,69,0.08)_1px,transparent_1px)] bg-[size:28px_28px]"></div>
@@ -79,7 +76,7 @@
                 @endif
             </section>
 
-            <section aria-labelledby="horarios" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+            <section aria-labelledby="horarios" class="surface rounded-3xl p-6 sm:p-8">
                 <h2 id="horarios" class="font-display text-xl font-semibold text-navy">Horario de atención</h2>
 
                 <dl class="mt-4 divide-y divide-slate-100">
@@ -99,7 +96,7 @@
             </section>
         </div>
 
-        <section aria-labelledby="contacto" class="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+        <section aria-labelledby="contacto" class="mt-10 rounded-3xl border border-line bg-mist p-6 sm:p-8">
             <h2 id="contacto" class="font-display text-xl font-semibold text-navy">Contacto</h2>
             <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
                 Elige el canal que prefieras. Respondemos en horario de tienda.
@@ -110,7 +107,7 @@
                     <li>
                         <a
                             href="{{ \App\Support\WhatsApp::link('Hola, quiero información sobre los espejuelos.') }}"
-                            class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-navy transition hover:border-brand hover:text-brand"
+                            class="surface flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-navy transition hover:border-brand hover:text-brand"
                             rel="noopener"
                             target="_blank"
                         >
@@ -128,7 +125,7 @@
                     <li>
                         <a
                             href="{{ $settings->phoneUrl() }}"
-                            class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-navy transition hover:border-brand hover:text-brand"
+                            class="surface flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-navy transition hover:border-brand hover:text-brand"
                         >
                             <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand" aria-hidden="true">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -144,7 +141,7 @@
                     <li>
                         <a
                             href="{{ $settings->telegramUrl() }}"
-                            class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-navy transition hover:border-brand hover:text-brand"
+                            class="surface flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-navy transition hover:border-brand hover:text-brand"
                             rel="noopener"
                             target="_blank"
                         >
@@ -162,7 +159,7 @@
                     <li>
                         <a
                             href="{{ $link['url'] }}"
-                            class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-navy transition hover:border-brand hover:text-brand"
+                            class="surface flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-navy transition hover:border-brand hover:text-brand"
                             rel="noopener"
                             target="_blank"
                         >
@@ -178,7 +175,7 @@
                 @endforeach
             </ul>
 
-            <p class="mt-5 text-xs text-slate-500">{{ $settings->currency_notice }}</p>
+            <p class="mt-5 text-xs text-slate-600">{{ $settings->currency_notice }}</p>
         </section>
     </div>
 </x-layout>

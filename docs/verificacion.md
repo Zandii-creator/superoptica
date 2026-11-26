@@ -139,3 +139,134 @@ de `/admin` está confirmado en producción el 20/11/2026. El cambio puede archi
 Toda actualización futura sigue el flujo de `docs/despliegue.md`: nuevo zip, extracción
 sobre las carpetas existentes, borrado de `bootstrap/cache/*.php` y `migrate`/`optimize`
 por cron puntual.
+
+## Prueba de estilo azul profundo (23 de noviembre de 2026)
+
+- **Cambio:** `add-blue-futuristic-style`, rama local `feat/blue-redesign`.
+- **Alcance:** solo presentación; no se tocó base de datos ni cPanel y todavía no se ha desplegado.
+- **Decisión de estilo:** marcos y portada en azul profundo con gradientes y partículas, superficies de lectura claras.
+
+| Comprobación | Comando | Resultado |
+|---|---|---|
+| Suite completa | `php artisan test` | **151 pruebas, 686 aserciones — en verde** |
+| Formato | `php vendor/bin/pint --test` | Sin diferencias |
+| Assets | `npm run build` | Compilado sin errores |
+| OpenSpec | `openspec validate add-blue-futuristic-style --strict` | Cambio válido |
+| Accesibilidad | Lighthouse en `/`, `/catalogo`, `/servicios`, `/tienda` | **100 / 100** en las cuatro páginas |
+| Buenas prácticas | Lighthouse | **100 / 100** |
+| SEO | Lighthouse | **100 / 100** |
+| Peso de la portada | Informe de red | **211 459 B (~207 KB)** (límite: 500 KB) |
+
+### Lighthouse
+
+| Página | Accesibilidad | Buenas prácticas | SEO |
+|---|---|---|---|
+| `/` | 100 | 100 | 100 |
+| `/catalogo` | 100 | 100 | 100 |
+| `/servicios` | 100 | 100 | 100 |
+| `/tienda` | 100 | 100 | 100 |
+
+En la primera pasada Lighthouse detectó `text-slate-500` sobre el nuevo fondo `#f3f7fd` (4,43:1); se
+oscureció a `text-slate-600` en el pie y en la sección de contacto de la tienda y la auditoría quedó limpia.
+
+### Peso de la portada
+
+Medido con `performance.getEntriesByType('resource')` más el documento:
+
+| Recurso | Bytes |
+|---|---|
+| Documento HTML | 17 486 |
+| CSS compilado | 63 310 |
+| JavaScript | 59 519 |
+| Inter (WOFF2 variable) | 48 556 |
+| Space Grotesk (WOFF2 variable) | 22 588 |
+| **Total** | **211 459 (~207 KB)** |
+
+### Comprobaciones manuales en navegador
+
+- **Movimiento reducido:** captura con `--force-prefers-reduced-motion`; la página queda quieta
+  (aurora, orbes y polvo sin animar) y todo el contenido sigue visible.
+- **360 px:** medidas en un marco de 360 px reales; `scrollWidth` es 360 en `/`, `/catalogo`,
+  `/servicios`, `/tienda` y en la ficha de producto. Solo la capa decorativa `fx-aurora` sobresale
+  de su contenedor y queda recortada por `overflow: hidden`.
+- **Sin JavaScript:** el catálogo se renderiza completo y el formulario de búsqueda por `GET`
+  devuelve resultados (`/catalogo?q=82278` → una tarjeta). La búsqueda en vivo es solo una mejora.
+- **Teclado:** el primer `Tab` alcanza «Saltar al contenido»; el recorrido pasa por el logotipo,
+  los cuatro enlaces de navegación, las llamadas a la acción y el pie, con anillo de foco visible
+  (blanco sobre azul, azul de marca sobre superficie clara).
+- **Intensidad de efectos:** valores finales `--fx-opacity: 0.45`, `--fx-dust-opacity: 0.35`,
+  `--fx-blur: 64px`. En pantallas menores de 640 px queda un solo orbe y se oculta el polvo.
+
+Los productos de ejemplo usados para revisar tarjetas y ficha se borraron después de la prueba
+(`products=0`). La aprobación del jefe y el despliegue quedan pendientes.
+
+## Ajuste de superficies y unión hero-banda (23 de noviembre de 2026)
+
+- **Cambio:** `refine-blue-surfaces`, rama local `feat/blue-redesign`.
+- **Alcance:** solo presentación; no se tocó base de datos ni cPanel y todavía no se ha desplegado.
+- **Objetivo:** que el hero y la banda de servicios se lean como un mismo material con dos
+  intensidades y que los fondos claros dejen el blanco puro sin afectar las fotos de producto.
+
+### Tokens finales
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-surface` | `#f8fafd` | fondo de página y tarjetas `.surface` |
+| `--color-mist` | `#eef4fb` | banda de tienda, pie y contacto |
+| `--color-photo` | `#ffffff` | contenedor de foto en tarjeta, galería y miniaturas |
+| `--color-band` | `#04101f` | base de la banda de servicios y final del fundido |
+| `--seam-fade` | `6rem` | altura del fundido inferior del hero |
+
+La banda usa `frame band` (sin `border-y` ni capas `fx-*`) y el hero del Home usa
+`page-hero--home`, cuyo `::after` funde los últimos `6rem` hacia `--color-band`. El resto de
+detalles pequeños (botones claros, foco, chips `brand-soft`, sellos) conserva su color.
+
+Contraste comprobado sobre `--color-surface`: navy 14,72:1, slate-600 7,25:1 y marca 5,64:1.
+Sobre `--color-band`, blanco y sky superan 11:1.
+
+### Reversión
+
+Bloque `/* Unión temporal hero-banda */` en `resources/css/app.css`:
+
+1. `--seam-fade: 0` retira el fundido y mantiene el resto igual.
+2. Quitar la clase `band` del marcado devuelve la banda al tratamiento anterior.
+3. Restaurar los tokens de superficie si se quiere volver al blanco puro.
+
+### Verificación
+
+| Comprobación | Comando | Resultado |
+|---|---|---|
+| Suite completa | `php artisan test` | **156 pruebas, 728 aserciones — en verde** |
+| Formato | `php vendor/bin/pint --test` | Sin diferencias |
+| Assets | `npm run build` | Compilado sin errores |
+| Accesibilidad | Lighthouse en `/`, `/catalogo`, `/servicios`, `/tienda` | **100 / 100** en las cuatro páginas |
+| Buenas prácticas | Lighthouse | **100 / 100** |
+| SEO | Lighthouse | **100 / 100** |
+| Peso de la portada | Informe de red | **210 382 B (~205 KB)** (límite: 500 KB) |
+
+### Peso de la portada
+
+| Recurso | Bytes |
+|---|---|
+| Documento HTML | 17 182 |
+| CSS compilado | 63 437 |
+| JavaScript | 59 219 |
+| Inter (WOFF2 variable) | 48 256 |
+| Space Grotesk (WOFF2 variable) | 22 288 |
+| **Total** | **210 382 (~205 KB)** |
+
+### Comprobaciones manuales en navegador
+
+- **1280 px:** la unión no dibuja costura; el hero se funde al tono de la banda y esta se percibe
+  un paso más profunda, sin aurora, orbes ni polvo. Con y sin `--force-prefers-reduced-motion` el
+  resultado estático es el mismo (el fundido no anima).
+- **Con productos destacados:** el hero mantiene su fundido, la sección blanca de destacados queda
+  entre ambos bloques y la banda conserva el estilo nuevo, como estaba previsto.
+- **360 px:** medidas en un marco de 360 px reales; `scrollWidth` coincide con el ancho del
+  contenido en `/`, `/catalogo`, `/servicios`, `/tienda` y la ficha, sin desplazamiento horizontal.
+- **Zonas de producto:** la tarjeta y la galería usan `bg-photo` (#ffffff); el resto de superficies
+  grandes usa el tono suave.
+
+Los productos de ejemplo usados para revisar el caso con destacados se borraron después de la
+prueba (`products=0`). La aprobación del jefe y el despliegue quedan pendientes.
+

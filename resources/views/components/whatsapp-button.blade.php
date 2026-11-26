@@ -4,7 +4,7 @@
     <a
         href="{{ \App\Support\WhatsApp::link('Hola, quiero información sobre los espejuelos.') }}"
         aria-label="Escríbenos por WhatsApp"
-        class="fixed bottom-4 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-brand text-white shadow-lg shadow-brand/30 transition hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-14 sm:w-14"
+        class="fixed bottom-4 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-brand text-white shadow-lg shadow-brand/40 transition hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-14 sm:w-14"
         rel="noopener"
         target="_blank"
     >

@@ -6,8 +6,8 @@
     $alt = 'Montura '.$product->displayName();
 @endphp
 
-<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5">
-    <div class="grid aspect-[4/3] place-items-center bg-slate-50">
+<article class="surface group relative flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/10">
+    <div class="grid aspect-[4/3] place-items-center bg-photo">
         @if ($cover)
             <img
                 src="{{ $cover }}"
