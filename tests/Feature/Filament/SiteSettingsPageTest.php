@@ -78,6 +78,12 @@ class SiteSettingsPageTest extends TestCase
         $this->assertNull(SiteSettings::current()->instagram_url);
     }
 
+    public function test_the_map_image_field_explains_where_the_image_is_shown(): void
+    {
+        Livewire::test(ManageSiteSettings::class)
+            ->assertSee('orientación apaisada');
+    }
+
     public function test_the_page_is_only_available_to_authenticated_administrators(): void
     {
         auth()->logout();

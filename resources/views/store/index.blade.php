@@ -1,3 +1,9 @@
+@php
+    $mapImageUrl = $settings->map_image && \Illuminate\Support\Facades\Storage::disk('public')->exists($settings->map_image)
+        ? \Illuminate\Support\Facades\Storage::disk('public')->url($settings->map_image)
+        : null;
+@endphp
+
 <x-layout
     :settings="$settings"
     :title="$title"
@@ -34,35 +40,47 @@
                     @endif
                 </address>
 
-                <div
-                    role="img"
-                    aria-label="Referencia de ubicación de la tienda"
-                    class="relative mt-6 overflow-hidden rounded-2xl border border-line bg-brand-soft/60"
-                >
-                    <div class="absolute inset-0" aria-hidden="true">
-                        <div class="h-full w-full bg-[linear-gradient(to_right,rgba(11,37,69,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,37,69,0.08)_1px,transparent_1px)] bg-[size:28px_28px]"></div>
-                    </div>
-
-                    <div class="relative flex min-h-44 flex-col items-center justify-center gap-2 p-6 text-center">
-                        <svg
-                            class="h-9 w-9 text-brand"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            aria-hidden="true"
+                @if ($mapImageUrl)
+                    <div class="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-line">
+                        <img
+                            src="{{ $mapImageUrl }}"
+                            alt="Referencia de ubicación de la tienda: {{ $settings->city ?: 'Ciego de Ávila' }}"
+                            class="h-full w-full object-cover"
+                            loading="lazy"
+                            decoding="async"
                         >
-                            <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke-linecap="round" stroke-linejoin="round" />
-                            <circle cx="12" cy="10" r="2.6" />
-                        </svg>
-                        <p class="font-display text-sm font-semibold text-navy">
-                            {{ $settings->city ?: 'Ciego de Ávila' }}
-                        </p>
-                        @if ($settings->address_street)
-                            <p class="text-xs text-slate-600">{{ $settings->address_street }}</p>
-                        @endif
                     </div>
-                </div>
+                @else
+                    <div
+                        role="img"
+                        aria-label="Referencia de ubicación de la tienda"
+                        class="relative mt-6 overflow-hidden rounded-2xl border border-line bg-brand-soft/60"
+                    >
+                        <div class="absolute inset-0" aria-hidden="true">
+                            <div class="h-full w-full bg-[linear-gradient(to_right,rgba(11,37,69,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,37,69,0.08)_1px,transparent_1px)] bg-[size:28px_28px]"></div>
+                        </div>
+
+                        <div class="relative flex min-h-44 flex-col items-center justify-center gap-2 p-6 text-center">
+                            <svg
+                                class="h-9 w-9 text-brand"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="12" cy="10" r="2.6" />
+                            </svg>
+                            <p class="font-display text-sm font-semibold text-navy">
+                                {{ $settings->city ?: 'Ciego de Ávila' }}
+                            </p>
+                            @if ($settings->address_street)
+                                <p class="text-xs text-slate-600">{{ $settings->address_street }}</p>
+                            @endif
+                        </div>
+                    </div>
+                @endif
 
                 @if ($settings->map_url)
                     <a

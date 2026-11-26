@@ -122,7 +122,8 @@ class ManageSiteSettings extends Page
                             ->label('Imagen de referencia del mapa')
                             ->image()
                             ->disk('public')
-                            ->directory('site'),
+                            ->directory('site')
+                            ->helperText('Se muestra en la página de tienda. Usa una captura en orientación apaisada (horizontal).'),
                     ]),
 
                 Section::make('Moneda y avisos')

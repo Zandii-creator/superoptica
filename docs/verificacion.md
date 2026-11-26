@@ -270,3 +270,28 @@ Bloque `/* Unión temporal hero-banda */` en `resources/css/app.css`:
 Los productos de ejemplo usados para revisar el caso con destacados se borraron después de la
 prueba (`products=0`). La aprobación del jefe y el despliegue quedan pendientes.
 
+## Imagen de referencia del mapa en la tienda (26 de noviembre de 2026)
+
+- **Cambio:** `show-map-image`.
+- **Alcance:** solo la página `/tienda` y el texto de ayuda del panel; sin migraciones, sin cambios de base de datos y sin cPanel.
+- **Comportamiento:** si `map_image` existe y el archivo está en el disco `public`, la página muestra esa imagen; si no hay imagen o el archivo no existe, conserva el dibujo de referencia con el pin.
+
+### Verificación
+
+| Comprobación | Comando | Resultado |
+|---|---|---|
+| Suite completa | `php artisan test` | **160 pruebas, 739 aserciones — en verde** |
+| Formato | `php vendor/bin/pint --test` | Sin diferencias |
+| Assets | `npm run build` | Compilado sin errores (clase nueva `aspect-[16/9]`) |
+| OpenSpec | `openspec validate show-map-image --strict` | Cambio válido |
+
+### Comprobaciones en navegador
+
+- **375 px:** `scrollWidth` = `innerWidth` = 375, sin desbordamiento; imagen de 291 × 163 dentro de un marco de 293 × 165 con `aspect-ratio: 16/9` y `object-fit: cover`.
+- **1280 px:** `scrollWidth` = `innerWidth` = 1280; imagen de 468 × 262 en un marco de 470 × 264, misma proporción.
+- **Respaldo:** sin imagen y con una ruta inexistente se ve el pin, la ciudad y la calle, y no se renderiza ningún `<img>` de la referencia.
+- **Enlace local:** `public/storage` apuntaba a una ruta anterior del proyecto; se recreó y se comprobó con un archivo de prueba servido por HTTP 200.
+
+La verificación en producción queda pendiente: tras subir la captura, comprobar `https://dtaamerica.com/superoptica/storage/site/<archivo>` según `docs/manual-operacion.md`.
+
+

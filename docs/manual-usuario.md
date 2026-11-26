@@ -199,6 +199,8 @@ Los servicios **no llevan precio**. No escribas importes en la descripción.
 | Moneda y avisos | Etiqueta de moneda (`CUP`), aviso de precios (obligatorio) y aviso de privacidad. |
 | Portada y SEO | Título y subtítulo de portada; título y descripción para buscadores. Si se dejan vacíos, el sitio usa los textos por defecto. |
 
+**Imagen de referencia del mapa:** se muestra en la página de tienda y contacto (`/tienda`), en el bloque de ubicación. Usa una captura en orientación apaisada (horizontal) y comprímela antes de subirla para que cargue rápido en móvil. El enlace del mapa es independiente: se usa en los botones «Abrir en el mapa» y «Abrir la ubicación en el mapa», y puede apuntar a otro servicio. Si no hay imagen, el sitio muestra el dibujo de referencia con el pin.
+
 **Formato de los teléfonos:** solo dígitos, con código de país y sin espacios ni guiones. Ejemplo: `5355123456`. El WhatsApp es obligatorio; el teléfono fijo es opcional. El usuario de Telegram se escribe **sin `@`**.
 
 **Validaciones:** el panel no guarda un WhatsApp con formato inválido, una dirección vacía ni un enlace mal formado. Corrige el campo que marque el error y vuelve a guardar.

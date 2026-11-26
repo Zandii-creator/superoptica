@@ -50,6 +50,13 @@ El cron permanente del planificador corre cada minuto:
 4. Confirma en cPanel que la versión de PHP sigue siendo 8.3 y que el certificado SSL no está vencido.
 5. Revisa que el usuario administrador siga siendo el correcto y que no haya usuarios extraños.
 
+### 3.3 Después de subir una imagen desde el panel
+
+1. En `/admin/ajustes`, confirma que el campo muestra la imagen guardada.
+2. Abre `https://dtaamerica.com/superoptica/storage/site/<archivo>`; el nombre del archivo es la ruta que guarda el campo.
+3. Si carga, la imagen está publicada. Si da 404 y el archivo existe en `superoptica-app/storage/app/public/site/`, revisa el enlace `public_html/superoptica/storage` (sección 2) y recréalo según la sección 3.6 de [despliegue.md](despliegue.md). No ejecutes `php artisan storage:link` en producción.
+4. Abre `/tienda` y confirma que la imagen aparece en el bloque de ubicación; si no hay imagen configurada, debe verse el dibujo de referencia con el pin.
+
 ## 4. Respaldos y restauración
 
 ### 4.1 Crear un respaldo
@@ -90,7 +97,7 @@ Si el `.env` cambia, edítalo **antes** de ejecutar `optimize`. Mientras exista 
 | `/catalogo` | Productos, filtros por URL y paginación. |
 | Una ficha con foto | Imagen visible y WhatsApp con modelo y color. |
 | `/servicios` | Servicios activos, sin precios, con WhatsApp. |
-| `/tienda` | Dirección, horarios, mapa y contactos. |
+| `/tienda` | Dirección, horarios, mapa (imagen configurada o dibujo de referencia) y contactos. |
 | `/sitemap.xml` | URLs con el prefijo `/superoptica`. |
 | `/robots.txt` y `/up` | Responden correctamente; `/up` devuelve 200. |
 | `/admin` | El formulario de acceso responde y permite entrar. |

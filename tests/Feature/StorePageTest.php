@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\SiteSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class StorePageTest extends TestCase
@@ -53,6 +54,13 @@ class StorePageTest extends TestCase
 
     public function test_the_store_page_does_not_load_third_party_maps_on_the_initial_request(): void
     {
+        Storage::fake('public');
+        Storage::disk('public')->put('site/mapa-tienda.jpg', 'captura');
+
+        SiteSettings::current()->update([
+            'map_image' => 'site/mapa-tienda.jpg',
+        ]);
+
         $html = $this->get('/tienda')->assertOk()->getContent();
 
         $this->assertStringNotContainsString('<iframe', $html);
@@ -60,6 +68,54 @@ class StorePageTest extends TestCase
         foreach (['maps.googleapis.com', 'google.com/maps/embed', 'openstreetmap.org/export', 'mapbox.com', 'bing.com/maps'] as $host) {
             $this->assertStringNotContainsString($host, $html);
         }
+    }
+
+    public function test_the_store_page_shows_the_configured_map_image(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('site/mapa-tienda.jpg', 'captura');
+
+        SiteSettings::current()->update([
+            'map_image' => 'site/mapa-tienda.jpg',
+            'city' => 'Ciego de Ávila',
+        ]);
+
+        $mapImageUrl = Storage::disk('public')->url('site/mapa-tienda.jpg');
+
+        $this->get('/tienda')
+            ->assertOk()
+            ->assertSee('src="'.$mapImageUrl.'"', false)
+            ->assertSee('alt="Referencia de ubicación de la tienda: Ciego de Ávila"', false)
+            ->assertDontSee('aria-label="Referencia de ubicación de la tienda"', false);
+    }
+
+    public function test_the_store_page_falls_back_to_the_static_reference_without_an_image(): void
+    {
+        Storage::fake('public');
+
+        SiteSettings::current()->update([
+            'map_image' => null,
+        ]);
+
+        $html = $this->get('/tienda')->assertOk()->getContent();
+
+        $this->assertStringContainsString('aria-label="Referencia de ubicación de la tienda"', $html);
+        $this->assertStringNotContainsString('alt="Referencia de ubicación de la tienda:', $html);
+    }
+
+    public function test_the_store_page_falls_back_when_the_map_image_file_is_missing(): void
+    {
+        Storage::fake('public');
+
+        SiteSettings::current()->update([
+            'map_image' => 'site/mapa-eliminado.jpg',
+        ]);
+
+        $missingImageUrl = Storage::disk('public')->url('site/mapa-eliminado.jpg');
+        $html = $this->get('/tienda')->assertOk()->getContent();
+
+        $this->assertStringContainsString('aria-label="Referencia de ubicación de la tienda"', $html);
+        $this->assertStringNotContainsString($missingImageUrl, $html);
     }
 
     public function test_the_store_page_shows_a_static_map_reference_and_an_external_link(): void
