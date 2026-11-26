@@ -16,6 +16,26 @@ El sitio SHALL usar tonos claros y suaves como fondo dominante, el azul como col
 - **WHEN** el visitante abre una página pública
 - **THEN** los fondos grandes usan un tono claro suave y las fotos de producto siguen sobre blanco puro
 
+#### Scenario: Contraste sobre azul profundo
+
+- **WHEN** el visitante lee texto, íconos o botones sobre una superficie azul profundo
+- **THEN** el contraste cumple el mínimo de accesibilidad definido y el foco visible se distingue del fondo
+
+#### Scenario: Header azul permanente
+
+- **WHEN** el visitante navega cualquier página del sitio
+- **THEN** el header se muestra en azul de marca y no depende de JavaScript ni del desplazamiento
+
+#### Scenario: Lectura sobre superficie clara
+
+- **WHEN** el visitante lee un párrafo, un precio o una especificación técnica
+- **THEN** el texto se apoya en blanco o azul de niebla y no sobre azul profundo
+
+#### Scenario: Pie de página claro
+
+- **WHEN** el visitante llega al final de cualquier página
+- **THEN** el pie se muestra en tono claro con texto legible
+
 ## ADDED Requirements
 
 ### Requirement: Continuidad entre secciones azules
