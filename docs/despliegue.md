@@ -70,10 +70,16 @@ El script:
 5. Genera una `APP_KEY` nueva y la imprime. Solo se usa la primera vez; en las
    actualizaciones conserva la clave del `.env` del servidor.
 6. Copia el proyecto a una carpeta temporal y quita `.env`, `database/*.sqlite`,
-   `public/hot`, `public/storage`, `tests`, las cachés y los restos de pruebas.
+   `public/hot`, `public/storage`, `tests`, `docs`, `database/factories`, los archivos de
+   desarrollo de la raíz (`phpunit.xml`, `package*.json`, `vite.config.js`, `server.php`,
+   `README.md`, `AGENTS.md`, etc.), los restos de `storage/app/private`, las cachés y los
+   restos de pruebas.
 7. Ejecuta `composer install --no-dev --optimize-autoloader` **solo en la copia**, así el
-   `vendor` local mantiene phpunit y Pint.
-8. Genera dos zip con rutas `/` (compatibles con Linux) y un resumen con comandos.
+   `vendor` local mantiene phpunit y Pint. Después vuelve a borrar los `.php` de
+   `bootstrap/cache`, porque Composer los regenera con `package:discover`.
+8. Genera dos zip con rutas `/` (compatibles con Linux) y un resumen con comandos. El zip
+   de la aplicación conserva solo `public/vendor/livewire`; el resto de `public/` viaja
+   únicamente en el zip público.
 
 Salida en `storage/app/deploy/`:
 
@@ -100,6 +106,9 @@ Requisitos:
 - `app/Providers/AppServiceProvider.php` corrige la URL de actualización de Livewire para
   que incluya el subdirectorio (`/superoptica/livewire/update`). Sin ese ajuste, el login
   envía el formulario a `/livewire/update`, que da 404 en este hosting.
+- El zip de la aplicación no incluye `docs`, `database/factories`, `phpunit.xml`,
+  `package*.json`, `vite.config.js`, `server.php`, `storage/app/private` ni los `.map` de
+  desarrollo.
 - El `vendor` debe generarse con PHP 8.3, la misma versión del servidor.
 - Los zip no incluyen `.env` ni `database/espejuelos.sqlite`; si alguna vez empaquetas a
   mano, tampoco los incluyas.
@@ -380,7 +389,7 @@ falta convertir el archivo ni usar ninguna herramienta de migración de motores:
 - **Las monturas y las fotos se cargan desde `/admin`.**
 
 Si algún día hay que trasladar contenido real creado en local, exporta cada tabla como CSV
-con un visor de SQLite y practicala en phpMyAdmin, en este orden: `brands`, `materials`,
+con un visor de SQLite e impórtala en phpMyAdmin, en este orden: `brands`, `materials`,
 `shapes`, `services`, `site_settings`, `products`, `product_variants` y, si hay fotos,
 `media`. Conserva los `id` y sube los archivos de `storage/app/public`. El usuario del panel
 se recrea con el seeder, no se importa.
