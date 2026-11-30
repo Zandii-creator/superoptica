@@ -59,3 +59,29 @@ La implementación SHALL considerarse terminada solo cuando la suite completa pa
 #### Scenario: Suite con fallos
 - **WHEN** alguna prueba falla
 - **THEN** el cambio no se considera terminado ni se archiva
+
+### Requirement: Caché de producción sin rutas compiladas
+En producción bajo el subdirectorio `/superoptica`, la preparación de caché SHALL usar únicamente `config:cache`, `view:cache` y `event:cache`, y SHALL NOT generar ni conservar `bootstrap/cache/routes-v7.php`. El despliegue MUST NOT ejecutar `php artisan optimize` ni `php artisan route:cache` en el servidor.
+
+#### Scenario: Preparación de caché permitida
+- **WHEN** se prepara la aplicación para producción en cPanel
+- **THEN** solo se ejecutan `config:cache`, `view:cache` y `event:cache`, y se añade `blade-icons:cache` si la aplicación lo requiere
+
+#### Scenario: Rutas compiladas presentes
+- **WHEN** existe `bootstrap/cache/routes-v7.php` en la aplicación publicada
+- **THEN** el procedimiento indica borrarlo y volver a preparar la caché sin generar rutas compiladas
+
+#### Scenario: Comando de caché prohibido
+- **WHEN** se revisan los comandos de despliegue o el resumen generado por el empaquetado
+- **THEN** no se recomienda `optimize` ni `route:cache` para producción
+
+### Requirement: Portada accesible en el subdirectorio
+La portada publicada en `https://dtaamerica.com/superoptica/` SHALL responder `200 OK` mediante `GET` sin depender de `/index.php`. Su `canonical` y sus datos estructurados `jsonLd` SHALL apuntar a la ruta nombrada `home`.
+
+#### Scenario: Solicitud a la portada
+- **WHEN** un visitante o un rastreador solicita `GET https://dtaamerica.com/superoptica/`
+- **THEN** la respuesta es `200 OK` y no `405 Method Not Allowed`
+
+#### Scenario: Metadatos de la portada
+- **WHEN** se renderiza la portada
+- **THEN** el `canonical` y el `jsonLd` usan la URL de la ruta `home`

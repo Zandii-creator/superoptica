@@ -283,9 +283,7 @@ try {
     Push-Location $stage
     try {
         & $php $ComposerPath install --no-dev --optimize-autoloader --no-interaction
-        if ($LASTEXITCODE -ne 0) {
-            Write-Warning 'No se pudieron quitar las dependencias de desarrollo; el zip lleva el vendor completo.'
-        }
+        Assert-LastExitCode 'Fallo composer install --no-dev en la copia de produccion'
     } finally {
         Pop-Location
     }
@@ -295,8 +293,6 @@ try {
         Remove-Item -Force -ErrorAction SilentlyContinue
     Get-ChildItem -LiteralPath (Join-Path $stage 'public') -Recurse -File -Filter '*.map' -Force -ErrorAction SilentlyContinue |
         Remove-Item -Force -ErrorAction SilentlyContinue
-
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
 
     Write-Step 'Creando el zip de la carpeta publica'
     Remove-Item -LiteralPath $publicStage -Recurse -Force -ErrorAction SilentlyContinue
@@ -346,8 +342,14 @@ try {
         '  5. Ejecutar con Trabajos de cron (minuto */5, resto en *) y borrar cada tarea al terminar:',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan migrate --force',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan db:seed --force',
-        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan optimize',
-        '  6. En actualizaciones, borrar los .php de superoptica-app/bootstrap/cache antes de optimize.',
+        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan config:cache',
+        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan view:cache',
+        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan event:cache',
+        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan blade-icons:cache (solo si aplica)',
+        '  6. En actualizaciones, borrar los .php de superoptica-app/bootstrap/cache antes de cachear.',
+        '  7. No ejecutes artisan route:cache ni artisan optimize: generan routes-v7.php y la',
+        '     portada de /superoptica responde 405 Method Not Allowed. Usa solo config:cache,',
+        '     view:cache y event:cache.',
         '',
         'Este script no sube nada ni toca la base de datos.'
     )

@@ -36,7 +36,9 @@ Ejecutado en el servidor el 17/11/2026:
 
 1. 11 migraciones aplicadas por un cron puntual (`deploy.log`).
 2. `AdminUserSeeder` y `CatalogDataSeeder` ejecutados por cron.
-3. `php artisan optimize` ejecutado por cron (configuración, rutas, vistas y Filament).
+3. `php artisan optimize` ejecutado por cron (configuración, rutas, vistas y Filament). Ese
+   comando generó `routes-v7.php` y provocó el `405` de la portada; desde el 29/11/2026 se
+   sustituye por `config:cache`, `view:cache` y `event:cache` (ver la sección de caché de rutas).
 4. Enlace de `storage` creado con `ln -s` y verificado en el Administrador de archivos.
 5. Cron puntuales borrados; queda solo `schedule:run` cada minuto.
 6. Sitio comprobado en `/`, `/catalogo`, `/servicios`, `/tienda`, `/sitemap.xml`, `/up` y `/admin`.
@@ -137,8 +139,8 @@ sitio está publicado en cPanel. Las dos URLs de Livewire apuntan al subdirector
 de `/admin` está confirmado en producción el 20/11/2026. El cambio puede archivarse.
 
 Toda actualización futura sigue el flujo de `docs/despliegue.md`: nuevo zip, extracción
-sobre las carpetas existentes, borrado de `bootstrap/cache/*.php` y `migrate`/`optimize`
-por cron puntual.
+sobre las carpetas existentes, borrado de `bootstrap/cache/*.php` y `migrate`/`config:cache`,
+`view:cache` y `event:cache` por cron puntual.
 
 ## Prueba de estilo azul profundo (23 de noviembre de 2026)
 
@@ -293,5 +295,24 @@ prueba (`products=0`). La aprobación del jefe y el despliegue quedan pendientes
 - **Enlace local:** `public/storage` apuntaba a una ruta anterior del proyecto; se recreó y se comprobó con un archivo de prueba servido por HTTP 200.
 
 La verificación en producción queda pendiente: tras subir la captura, comprobar `https://dtaamerica.com/superoptica/storage/site/<archivo>` según `docs/manual-operacion.md`.
+
+## Caché de rutas en el subdirectorio (29 de noviembre de 2026)
+
+- **Cambio:** `fix-subdirectory-route-cache`.
+- **Alcance:** guía de despliegue, resumen del empaquetado y pruebas; sin migraciones, sin cambios de rutas, sin cambios de base de datos y sin acciones en cPanel.
+- **Causa verificada:** `bootstrap/cache/routes-v7.php`, generado por `optimize` o `route:cache`, hacía que `GET https://dtaamerica.com/superoptica/` respondiera `405 Method Not Allowed` con `Allow: HEAD`. Al borrar solo ese archivo, la portada vuelve a responder `200 OK`.
+- **Regla documentada:** producción usa únicamente `config:cache`, `view:cache`, `event:cache` y, si aplica, `blade-icons:cache`; no se ejecuta `optimize` ni `route:cache`.
+
+### Verificación
+
+| Comprobación | Comando | Resultado |
+|---|---|---|
+| Suite completa | `php artisan test` | **164 pruebas, 784 aserciones — en verde** |
+| Formato | `php vendor/bin/pint --test` | Sin diferencias |
+| OpenSpec | `openspec validate fix-subdirectory-route-cache --strict` | Cambio válido |
+| Sintaxis del script | Parser de PowerShell sobre `scripts/build-deploy.ps1` | Sin errores |
+| Ensamblado de compresión | Búsqueda de `System.IO.Compression.FileSystem` | Una sola llamada |
+
+La prueba `HomePageTest::test_the_home_page_exposes_its_canonical_and_structured_data_from_the_home_route` fija `200 OK`, el `canonical` y el `jsonLd` de la portada en `route('home')`. La verificación manual en producción (borrar `routes-v7.php` y ejecutar los comandos de caché permitidos) queda pendiente y se realiza desde cPanel según `docs/despliegue.md`.
 
 
