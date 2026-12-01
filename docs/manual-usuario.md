@@ -1,4 +1,4 @@
-# Manual de usuario — SuperÓptica 20 20
+# Manual de usuario — Super Óptica 20 20
 
 Guía para el personal del negocio. Explica cómo se usa el sitio público y cómo se administra el contenido desde el panel.
 

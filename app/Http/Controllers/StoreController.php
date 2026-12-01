@@ -12,7 +12,7 @@ class StoreController extends Controller
         return view('store.index', [
             'settings' => SiteSettings::current(),
             'title' => 'Tienda y contacto en Ciego de Ávila',
-            'description' => 'Dirección, horarios y canales de contacto de SuperÓptica 20 20 en Ciego de Ávila.',
+            'description' => 'Dirección, horarios y canales de contacto de Super Óptica 20 20 en Ciego de Ávila.',
             'canonical' => route('store.index'),
         ]);
     }

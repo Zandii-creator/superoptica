@@ -1,6 +1,6 @@
-# SuperÓptica 20 20
+# Super Óptica 20 20
 
-Sitio vitrina de la óptica **SuperÓptica 20 20** (Ciego de Ávila, Cuba). Muestra la marca, el catálogo de monturas y los servicios; la venta se cierra en la tienda física o por WhatsApp. No hay cuentas, carrito, pagos ni inventario.
+Sitio vitrina de la óptica **Super Óptica 20 20** (Ciego de Ávila, Cuba). Muestra la marca, el catálogo de monturas y los servicios; la venta se cierra en la tienda física o por WhatsApp. No hay cuentas, carrito, pagos ni inventario.
 
 ## Documentación
 

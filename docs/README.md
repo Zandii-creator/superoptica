@@ -1,6 +1,6 @@
 # Documentación
 
-Índice de la documentación de SuperÓptica 20 20.
+Índice de la documentación de Super Óptica 20 20.
 
 | Documento | Para quién | Qué contiene |
 |---|---|---|

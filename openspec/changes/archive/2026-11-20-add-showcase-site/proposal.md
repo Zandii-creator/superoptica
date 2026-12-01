@@ -2,7 +2,7 @@
 
 ## Why
 
-SuperÓptica 20 20, óptica ubicada en Ciego de Ávila, Cuba, no cuenta con presencia web propia. Sus clientes potenciales buscan espejuelos y servicios ópticos en línea, pero hoy no encuentran un catálogo confiable ni una forma directa de contactar al negocio.
+Super Óptica 20 20, óptica ubicada en Ciego de Ávila, Cuba, no cuenta con presencia web propia. Sus clientes potenciales buscan espejuelos y servicios ópticos en línea, pero hoy no encuentran un catálogo confiable ni una forma directa de contactar al negocio.
 
 Se necesita una vitrina digital que muestre la marca y los productos, genere confianza mostrando la tienda física y convierta el interés en conversaciones por WhatsApp. El objetivo es promoción y captación de clientes, no la venta en línea.
 

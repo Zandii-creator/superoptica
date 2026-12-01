@@ -35,7 +35,7 @@ class SiteSettings extends Model
     public static function defaults(): array
     {
         return [
-            'site_name' => 'SuperÓptica 20 20',
+            'site_name' => 'Super Óptica 20 20',
             'currency_label' => 'CUP',
             'currency_notice' => 'Precios en moneda nacional (CUP).',
         ];

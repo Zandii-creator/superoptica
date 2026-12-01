@@ -1,4 +1,4 @@
-# SuperÓptica 20 20 — Instrucciones del proyecto
+# Super Óptica 20 20 — Instrucciones del proyecto
 
 ## Reglas Críticas de Entorno (cPanel y Base de Datos)
 - **Base de datos exclusiva:** Solo está permitido interactuar y modificar la base de datos `espejuelos`. Está estrictamente prohibido tocar, migrar o consultar de forma destructiva cualquier otra base de datos del servidor.
@@ -6,7 +6,7 @@
 - **Flujo de desarrollo:** Para cambios estructurales o nuevas funcionalidades, sigue el flujo y las reglas definidas en `openspec/config.yaml`.
 
 ## Propósito
-Sitio vitrina B2C para la óptica SuperÓptica 20 20 (Ciego de Ávila, Cuba). Muestra marca, catálogo de monturas y servicios; el cierre comercial ocurre en la tienda física o por WhatsApp. **No** hay cuentas, carrito, checkout, pagos, pedidos ni inventario.
+Sitio vitrina B2C para la óptica Super Óptica 20 20 (Ciego de Ávila, Cuba). Muestra marca, catálogo de monturas y servicios; el cierre comercial ocurre en la tienda física o por WhatsApp. **No** hay cuentas, carrito, checkout, pagos, pedidos ni inventario.
 
 ## Stack
 - Laravel 12 (PHP 8.3) + Livewire 3 + Tailwind CSS 4 gestionado por Vite.

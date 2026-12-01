@@ -14,7 +14,7 @@ class SiteSettingsTest extends TestCase
     {
         $settings = SiteSettings::current();
 
-        $this->assertSame('SuperÓptica 20 20', $settings->site_name);
+        $this->assertSame('Super Óptica 20 20', $settings->site_name);
         $this->assertSame('CUP', $settings->currency_label);
         $this->assertSame('Precios en moneda nacional (CUP).', $settings->currency_notice);
         $this->assertNull($settings->whatsapp_number);

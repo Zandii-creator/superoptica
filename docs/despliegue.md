@@ -191,7 +191,7 @@ No crees ni importes nada en otras bases del servidor.
 Muestra los archivos ocultos, crea `/home/dtaameri/superoptica-app/.env` y ajusta:
 
 ```dotenv
-APP_NAME="SuperÓptica 20 20"
+APP_NAME="Super Óptica 20 20"
 APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://dtaamerica.com/superoptica

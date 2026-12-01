@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
 
             // Identidad
-            $table->string('site_name')->default('SuperÓptica 20 20');
+            $table->string('site_name')->default('Super Óptica 20 20');
             $table->string('tagline')->nullable();
             $table->string('favicon')->nullable();
 

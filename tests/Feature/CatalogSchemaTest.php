@@ -52,7 +52,7 @@ class CatalogSchemaTest extends TestCase
         $settings = DB::table('site_settings')->first();
 
         $this->assertSame('CUP', $settings->currency_label);
-        $this->assertSame('SuperÓptica 20 20', $settings->site_name);
+        $this->assertSame('Super Óptica 20 20', $settings->site_name);
         $this->assertNull($settings->instagram_url);
     }
 

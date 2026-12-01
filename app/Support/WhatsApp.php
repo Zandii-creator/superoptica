@@ -24,7 +24,7 @@ class WhatsApp
     {
         $message = sprintf(
             'Hola, me interesa la montura %s modelo %s',
-            $product->brand?->name ?? 'SuperÓptica 20 20',
+            $product->brand?->name ?? 'Super Óptica 20 20',
             $product->model,
         );
 

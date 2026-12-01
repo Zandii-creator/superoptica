@@ -1,4 +1,4 @@
-# Manual de operación — SuperÓptica 20 20
+# Manual de operación — Super Óptica 20 20
 
 Guía para quien mantiene la instalación publicada. Dice **qué hacer y cuándo**; los comandos exactos, las rutas y los detalles del hosting están en [despliegue.md](despliegue.md).
 
