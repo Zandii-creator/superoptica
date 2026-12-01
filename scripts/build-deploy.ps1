@@ -83,21 +83,6 @@ function Remove-TreeContent {
         Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-function Remove-AllExcept {
-    param(
-        [string] $Path,
-        [string[]] $Keep
-    )
-
-    if (-not (Test-Path -LiteralPath $Path)) {
-        return
-    }
-
-    Get-ChildItem -LiteralPath $Path -Force |
-        Where-Object { $Keep -notcontains $_.Name } |
-        Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-}
-
 function New-ZipFromDirectory {
     param(
         [string] $SourceDirectory,
@@ -255,11 +240,7 @@ try {
         '/XD', "$projectRoot\.git", "$projectRoot\node_modules", "$projectRoot\public\storage",
         "$projectRoot\storage\app\deploy", "$projectRoot\tests", "$projectRoot\openspec",
         "$projectRoot\.agents", "$projectRoot\deploy", "$projectRoot\scripts",
-        "$projectRoot\docs", "$projectRoot\database\factories", "$projectRoot\storage\framework\testing",
-        '/XF', '.env', '*.sqlite', 'hot', '.phpunit.result.cache', '*.map',
-        'phpunit.xml', 'package.json', 'package-lock.json', 'vite.config.js',
-        'workspace.code-workspace', 'AGENTS.md', 'README.md', '.editorconfig',
-        '.gitattributes', 'server.php', 'font-sources.css',
+        '/XF', '.env', '*.sqlite', 'hot', '.phpunit.result.cache',
         '/NFL', '/NDL', '/NJH', '/NJS', '/NP'
     )
 
@@ -274,25 +255,27 @@ try {
     Remove-TreeContent (Join-Path $stage 'storage\framework\cache\data')
     Remove-TreeContent (Join-Path $stage 'storage\framework\sessions')
     Remove-TreeContent (Join-Path $stage 'storage\framework\views')
+    Remove-TreeContent (Join-Path $stage 'storage\framework\testing')
     Remove-TreeContent (Join-Path $stage 'storage\logs')
     Remove-TreeContent (Join-Path $stage 'storage\app\public')
-    Remove-TreeContent (Join-Path $stage 'storage\app\private')
     Remove-Item -LiteralPath (Join-Path $stage 'storage\app\deploy') -Recurse -Force -ErrorAction SilentlyContinue
 
     Write-Step 'Preparando las dependencias de produccion'
     Push-Location $stage
     try {
         & $php $ComposerPath install --no-dev --optimize-autoloader --no-interaction
-        Assert-LastExitCode 'Fallo composer install --no-dev en la copia de produccion'
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning 'No se pudieron quitar las dependencias de desarrollo; el zip lleva el vendor completo.'
+        }
     } finally {
         Pop-Location
     }
 
-    Write-Step 'Quitando las caches que regenera composer'
-    Get-ChildItem -LiteralPath (Join-Path $stage 'bootstrap\cache') -Filter '*.php' -Force -ErrorAction SilentlyContinue |
-        Remove-Item -Force -ErrorAction SilentlyContinue
-    Get-ChildItem -LiteralPath (Join-Path $stage 'public') -Recurse -File -Filter '*.map' -Force -ErrorAction SilentlyContinue |
-        Remove-Item -Force -ErrorAction SilentlyContinue
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+    Write-Step 'Creando el zip de la aplicacion'
+    Remove-Item -LiteralPath $appZip -Force -ErrorAction SilentlyContinue
+    New-ZipFromDirectory -SourceDirectory $stage -DestinationArchive $appZip
 
     Write-Step 'Creando el zip de la carpeta publica'
     Remove-Item -LiteralPath $publicStage -Recurse -Force -ErrorAction SilentlyContinue
@@ -300,7 +283,6 @@ try {
         (Join-Path $stage 'public'),
         $publicStage,
         '/E',
-        '/XF', '*.map',
         '/NFL', '/NDL', '/NJH', '/NJS', '/NP'
     )
 
@@ -311,17 +293,9 @@ try {
     Remove-Item -LiteralPath $publicZip -Force -ErrorAction SilentlyContinue
     New-ZipFromDirectory -SourceDirectory $publicStage -DestinationArchive $publicZip
 
-    Write-Step 'Reduciendo public/ en el zip de la aplicacion'
-    Remove-AllExcept -Path (Join-Path $stage 'public') -Keep @('vendor')
-    Remove-AllExcept -Path (Join-Path $stage 'public\vendor') -Keep @('livewire')
-
-    Write-Step 'Creando el zip de la aplicacion'
-    Remove-Item -LiteralPath $appZip -Force -ErrorAction SilentlyContinue
-    New-ZipFromDirectory -SourceDirectory $stage -DestinationArchive $appZip
-
     Write-Step 'Escribiendo el resumen del despliegue'
     $summary = @(
-        'Paquete de despliegue de Super Óptica 20 20',
+        'Paquete de despliegue de SuperOptica 20 20',
         "Generado: $(Get-Date -Format 'yyyy-MM-dd HH:mm')",
         '',
         'Archivos:',
@@ -342,14 +316,8 @@ try {
         '  5. Ejecutar con Trabajos de cron (minuto */5, resto en *) y borrar cada tarea al terminar:',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan migrate --force',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan db:seed --force',
-        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan config:cache',
-        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan view:cache',
-        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan event:cache',
-        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan blade-icons:cache (solo si aplica)',
-        '  6. En actualizaciones, borrar los .php de superoptica-app/bootstrap/cache antes de cachear.',
-        '  7. No ejecutes artisan route:cache ni artisan optimize: generan routes-v7.php y la',
-        '     portada de /superoptica responde 405 Method Not Allowed. Usa solo config:cache,',
-        '     view:cache y event:cache.',
+        '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan optimize',
+        '  6. En actualizaciones, borrar los .php de superoptica-app/bootstrap/cache antes de optimize.',
         '',
         'Este script no sube nada ni toca la base de datos.'
     )

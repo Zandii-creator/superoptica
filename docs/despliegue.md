@@ -70,16 +70,10 @@ El script:
 5. Genera una `APP_KEY` nueva y la imprime. Solo se usa la primera vez; en las
    actualizaciones conserva la clave del `.env` del servidor.
 6. Copia el proyecto a una carpeta temporal y quita `.env`, `database/*.sqlite`,
-   `public/hot`, `public/storage`, `tests`, `docs`, `database/factories`, los archivos de
-   desarrollo de la raíz (`phpunit.xml`, `package*.json`, `vite.config.js`, `server.php`,
-   `README.md`, `AGENTS.md`, etc.), los restos de `storage/app/private`, las cachés y los
-   restos de pruebas.
+   `public/hot`, `public/storage`, `tests`, las cachés y los restos de pruebas.
 7. Ejecuta `composer install --no-dev --optimize-autoloader` **solo en la copia**, así el
-   `vendor` local mantiene phpunit y Pint. Después vuelve a borrar los `.php` de
-   `bootstrap/cache`, porque Composer los regenera con `package:discover`.
-8. Genera dos zip con rutas `/` (compatibles con Linux) y un resumen con comandos. El zip
-   de la aplicación conserva solo `public/vendor/livewire`; el resto de `public/` viaja
-   únicamente en el zip público.
+   `vendor` local mantiene phpunit y Pint.
+8. Genera dos zip con rutas `/` (compatibles con Linux) y un resumen con comandos.
 
 Salida en `storage/app/deploy/`:
 
@@ -106,9 +100,6 @@ Requisitos:
 - `app/Providers/AppServiceProvider.php` corrige la URL de actualización de Livewire para
   que incluya el subdirectorio (`/superoptica/livewire/update`). Sin ese ajuste, el login
   envía el formulario a `/livewire/update`, que da 404 en este hosting.
-- El zip de la aplicación no incluye `docs`, `database/factories`, `phpunit.xml`,
-  `package*.json`, `vite.config.js`, `server.php`, `storage/app/private` ni los `.map` de
-  desarrollo.
 - El `vendor` debe generarse con PHP 8.3, la misma versión del servidor.
 - Los zip no incluyen `.env` ni `database/espejuelos.sqlite`; si alguna vez empaquetas a
   mano, tampoco los incluyas.
@@ -151,23 +142,14 @@ los incluye.
 
    Espera hasta cinco minutos, revisa `deploy.log` y **borra la tarea**. Si no hay
    migraciones nuevas, dirá `Nothing to migrate`; es correcto.
-5. **Cachés de producción**: repite el cron cambiando `migrate --force` por `config:cache`,
-   después por `view:cache` y después por `event:cache`; si aplica, añade
-   `blade-icons:cache`. Revisa el log y borra cada tarea.
-   
-   ```bash
-   /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan optimize >> /home/dtaameri/superoptica-app/storage/logs/deploy.log 2>&1
-   ```
-
-   No ejecutes `php artisan optimize` ni `php artisan route:cache`: generan
-   `bootstrap/cache/routes-v7.php` y la portada del subdirectorio responde `405 Method Not
-   Allowed`.
+5. **Cachés de producción**: repite el cron cambiando `migrate --force` por `optimize`,
+   revisa el log y borra la tarea.
 6. **Verificar**: portada, `/catalogo`, una ficha con foto, `/admin` y `/sitemap.xml`.
    Si algo falla, mira `storage/logs/laravel.log`.
 
 Si el `.env` necesita cambios (por ejemplo, una clave nueva), edítalo **antes** del paso 5:
-`config:cache` cachea la configuración y, mientras exista `bootstrap/cache/config.php`, los
-cambios del `.env` no se aplican. No uses `optimize` ni `route:cache` para este paso.
+`optimize` cachea la configuración y, mientras exista `bootstrap/cache/config.php`, los
+cambios del `.env` no se aplican.
 
 ### Revertir a la versión anterior
 
@@ -270,8 +252,7 @@ Deben existir `storage/framework/cache/data`, `storage/framework/sessions`,
 ### 3.5 Crear las tablas y los datos iniciales
 
 Con la aplicación ya subida, ejecuta los crons de la sección 4 en este orden: `migrate
---force`, `db:seed --force`, `config:cache`, `view:cache`, `event:cache` y, si aplica,
-`blade-icons:cache`. El log de la primera ejecución se ve así:
+--force`, `db:seed --force` y `optimize`. El log de la primera ejecución se ve así:
 
 ```
 INFO  Preparing database.
@@ -281,9 +262,7 @@ INFO  Running migrations.
 INFO  Seeding database.
 Database\Seeders\AdminUserSeeder .... DONE
 Database\Seeders\CatalogDataSeeder .. DONE
-INFO  Configuration cached successfully.
-INFO  Blade templates cached successfully.
-INFO  Events cached successfully.
+INFO  Caching framework bootstrap, configuration, and metadata.
 ```
 
 ### 3.6 Enlace de imágenes
@@ -332,26 +311,17 @@ Reglas aprendidas:
   se ejecutó o la ruta no existe; si aparece vacío, PHP falló al arrancar.
 - Borra cada tarea puntual en cuanto compruebes el log.
 
-Comandos de esta instalación. En el resto de la guía, `php artisan migrate --force`,
-`php artisan config:cache`, `php artisan view:cache` y `php artisan event:cache` son la
-forma corta de estos comandos; en el servidor se escriben con la ruta completa del binario
-y la del `artisan`.
-
-No ejecutes `php artisan optimize` ni `php artisan route:cache`: generan
-`bootstrap/cache/routes-v7.php` y, con la aplicación en `/superoptica`, la portada responde
-`405 Method Not Allowed` con `Allow: HEAD`.
+Comandos de esta instalación. En el resto de la guía, `php artisan migrate --force` y
+`php artisan optimize` son la forma corta de estos comandos; en el servidor se escriben con
+la ruta completa del binario y la del `artisan`.
 
 | Objetivo | Comando |
 |---|---|
 | Crear o actualizar tablas | `/usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan migrate --force` |
 | Datos iniciales y administrador | `/usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan db:seed --force` |
-| Cachear la configuración | `/usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan config:cache` |
-| Cachear las vistas | `/usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan view:cache` |
-| Cachear los eventos | `/usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan event:cache` |
-| Cachear los iconos de Blade (si aplica) | `/usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan blade-icons:cache` |
+| Cachear configuración, rutas y vistas | `/usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan optimize` |
 
-Añade a cada uno `>> /home/dtaameri/superoptica-app/storage/logs/deploy.log 2>&1`. El
-comando `blade-icons:cache` solo es necesario si el proyecto publica iconos con Blade Icons.
+Añade a cada uno `>> /home/dtaameri/superoptica-app/storage/logs/deploy.log 2>&1`.
 
 Si sospechas que el cron no corre, crea una tarea de prueba con:
 
@@ -385,7 +355,7 @@ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
 echo '<pre>';
 
-foreach (['migrate --force', 'db:seed --force', 'config:cache', 'view:cache', 'event:cache'] as $command) {
+foreach (['migrate --force', 'db:seed --force', 'optimize'] as $command) {
     echo "== php artisan {$command}\n";
     Illuminate\Support\Facades\Artisan::call($command);
     echo Illuminate\Support\Facades\Artisan::output()."\n";
@@ -410,7 +380,7 @@ falta convertir el archivo ni usar ninguna herramienta de migración de motores:
 - **Las monturas y las fotos se cargan desde `/admin`.**
 
 Si algún día hay que trasladar contenido real creado en local, exporta cada tabla como CSV
-con un visor de SQLite e impórtala en phpMyAdmin, en este orden: `brands`, `materials`,
+con un visor de SQLite y practicala en phpMyAdmin, en este orden: `brands`, `materials`,
 `shapes`, `services`, `site_settings`, `products`, `product_variants` y, si hay fotos,
 `media`. Conserva los `id` y sube los archivos de `storage/app/public`. El usuario del panel
 se recrea con el seeder, no se importa.
@@ -439,12 +409,11 @@ archivos. Antes de tener tablas, ese log acumula errores normales de tablas inex
 | `deploy.log` no existe | El cron no corrió, o la ruta de `superoptica-app` no existe | Prueba con `date` y `php -v`; revisa la ruta |
 | `deploy.log` vacío | El binario PHP no arrancó | Usa `/usr/local/bin/ea-php83` |
 | Aparece un enlace `public` dentro de `storage` | El cron de `ln -s` se ejecutó más de una vez | Bórralo; el enlace bueno es `storage` |
-| Los cambios del `.env` no se aplican | `config:cache` dejó `bootstrap/cache/config.php` | Borra los `.php` de `bootstrap/cache` y repite `config:cache` |
+| Los cambios del `.env` no se aplican | `optimize` dejó `bootstrap/cache/config.php` | Borra los `.php` de `bootstrap/cache` y repite `optimize` |
 | 500 tras actualizar | Cachés o permisos | Borra `bootstrap/cache/*.php`; revisa `laravel.log` |
 | Imágenes rotas | Enlace de `storage` ausente o roto | Repite el `ln -s`; si el hosting no lo permite, copia los archivos |
 | Las imágenes del catálogo dan 404 aunque el archivo existe | La imagen se guardó en el disco privado (`media.disk = local`) porque la subida no fijaba `->disk('public')`; la URL `/storage/...` apunta fuera del subdirectorio del sitio | Sube `ProductForm.php` actualizado, borra la imagen desde el panel y vuelve a subirla; el registro nuevo debe quedar con `disk = public` |
 | 404 en `/catalogo` pero `/` responde | Falta `.htaccess` o `mod_rewrite` | Extrae de nuevo el zip público; si persiste, añade `RewriteBase /superoptica/` |
-| `GET https://dtaamerica.com/superoptica/` devuelve `405 Method Not Allowed` con `Allow: HEAD`; `/superoptica/tienda` y `/superoptica/index.php` sí responden | `bootstrap/cache/routes-v7.php` generado por `optimize` o `route:cache` | Borra `routes-v7.php` y usa solo `config:cache`, `view:cache` y `event:cache`; no ejecutes `optimize` ni `route:cache` |
 | El login no se mantiene | `APP_URL` o `SESSION_DOMAIN` | `APP_URL` con `/superoptica` y `SESSION_DOMAIN=null`; limpia caché |
 | No deja entrar en `/admin` y marca el campo de correo | Se escribió el nombre (`ADMIN_NAME`) en el campo de correo | Entra con el valor de `ADMIN_EMAIL`, que es el `email` de la tabla `users`; el nombre no sirve como usuario |
 | El formulario de `/admin` no responde o rechaza credenciales correctas | Livewire carga su JS desde `/livewire/...` en la raíz del dominio y da 404 | Deben existir `public_html/superoptica/vendor/livewire/` y `superoptica-app/public/vendor/livewire/manifest.json`; extrae los dos zip (el público sirve el JS y el de la app permite detectarlo) |
