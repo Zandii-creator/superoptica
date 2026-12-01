@@ -47,4 +47,15 @@ class DeployPackageTest extends TestCase
             $template,
         );
     }
+
+    public function test_the_deployment_summary_warns_to_run_db_seed_with_care(): void
+    {
+        $script = strtolower(file_get_contents(base_path('scripts/build-deploy.ps1')));
+
+        $this->assertStringContainsString(
+            'con cuidado: actualiza el usuario admin y datos base',
+            $script,
+        );
+        $this->assertStringContainsString('define admin_password en produccion', $script);
+    }
 }

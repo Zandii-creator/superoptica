@@ -316,9 +316,10 @@ try {
         '  5. Ejecutar con Trabajos de cron (minuto */5, resto en *) y borrar cada tarea al terminar:',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan migrate --force >> /home/dtaameri/superoptica-app/storage/logs/deploy.log 2>&1',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan db:seed --force >> /home/dtaameri/superoptica-app/storage/logs/deploy.log 2>&1',
+        '     (Con cuidado: actualiza el usuario admin y datos base; define ADMIN_PASSWORD en produccion.)',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan optimize >> /home/dtaameri/superoptica-app/storage/logs/deploy.log 2>&1',
         '  6. En actualizaciones, borrar los .php de superoptica-app/bootstrap/cache antes de optimize.',
-        '  7. Activar programador de tareas estándar de Laravel (Opcional). Ejecutar con Trabajos de cron (todo con *)',
+        '  7. Activar programador de tareas estándar de Laravel (Opcional). Ejecutar con Trabajos de cron (todo en *)',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan schedule:run >> /home/dtaameri/superoptica-app/storage/logs/scheduler.log 2>&1'
         '',
         'Este script no sube nada ni toca la base de datos.'
