@@ -213,10 +213,11 @@
                 <p class="mt-6 text-xs text-slate-600">{{ $settings->currency_notice }}</p>
 
                 @if ($settings->hasPrivacyNotice())
-                    <details class="mt-3 text-xs text-slate-600">
-                        <summary class="cursor-pointer font-medium text-slate-600">Aviso de privacidad</summary>
-                        <p class="mt-2">{{ $settings->privacy_notice }}</p>
-                    </details>
+                    <p class="mt-3 text-xs text-slate-600">
+                        <a href="{{ route('privacy.index') }}" class="font-medium text-slate-600 underline-offset-4 hover:underline">
+                            Aviso de privacidad
+                        </a>
+                    </p>
                 @endif
             </div>
         </div>

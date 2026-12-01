@@ -65,6 +65,19 @@ class SiteSettings extends Model
     }
 
     /**
+     * Aviso de privacidad renderizado como HTML saneado a partir de Markdown.
+     */
+    public function privacyNoticeHtml(): string
+    {
+        return str((string) $this->privacy_notice)->markdown()->sanitizeHtml();
+    }
+
+    public function getPrivacyNoticeHtmlAttribute(): string
+    {
+        return $this->privacyNoticeHtml();
+    }
+
+    /**
      * Redes sociales configuradas; las vacias no generan enlace.
      *
      * @return list<array{label: string, url: string}>

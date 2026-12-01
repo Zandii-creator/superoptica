@@ -23,7 +23,7 @@ La portada (`/`) reúne lo principal del negocio:
 3. **Modelos destacados:** hasta tres productos marcados como destacados.
 4. **Servicios:** los servicios activos, con su descripción.
 5. **Tienda:** dirección, horario y enlace al mapa.
-6. **Pie de página:** dirección, horarios, canales de contacto, aviso de precios y aviso de privacidad si está configurado.
+6. **Pie de página:** dirección, horarios, canales de contacto, aviso de precios y enlace al aviso de privacidad si está configurado.
 
 El botón flotante de WhatsApp aparece en todas las páginas públicas, también en el teléfono.
 
@@ -76,7 +76,7 @@ En `/tienda` el visitante encuentra:
 - Referencia visual de la ubicación y botón “Abrir en el mapa”, si hay enlace configurado.
 - Horario de cada día. Los días sin horario se muestran como “Cerrado”.
 - Canales de contacto: WhatsApp, teléfono fijo y Telegram; además, Instagram y Facebook si están configurados.
-- Aviso de precios y aviso de privacidad en el pie de página.
+- Aviso de precios en el pie de página y enlace al aviso de privacidad dedicado (`/privacidad`).
 
 Los enlaces de WhatsApp abren la conversación con un mensaje ya escrito. Los de teléfono abren el marcador y los de Telegram la conversación con el usuario configurado.
 
@@ -196,7 +196,7 @@ Los servicios **no llevan precio**. No escribas importes en la descripción.
 | Horarios | Un campo por día. **Deja vacío el día que permanezca cerrado**; el sitio mostrará “Cerrado”. |
 | Contacto | WhatsApp (obligatorio), teléfono fijo y usuario de Telegram. |
 | Redes sociales y mapa | Instagram, Facebook, enlace del mapa e imagen de referencia. Los campos vacíos no generan enlaces. |
-| Moneda y avisos | Etiqueta de moneda (`CUP`), aviso de precios (obligatorio) y aviso de privacidad. |
+| Moneda y avisos | Etiqueta de moneda (`CUP`), aviso de precios (obligatorio) y aviso de privacidad (admite Markdown; se consulta en `/privacidad`). |
 | Portada y SEO | Título y subtítulo de portada; título y descripción para buscadores. Si se dejan vacíos, el sitio usa los textos por defecto. |
 
 **Imagen de referencia del mapa:** se muestra en la página de tienda y contacto (`/tienda`), en el bloque de ubicación. Usa una captura en orientación apaisada (horizontal) y comprímela antes de subirla para que cargue rápido en móvil. El enlace del mapa es independiente: se usa en los botones «Abrir en el mapa» y «Abrir la ubicación en el mapa», y puede apuntar a otro servicio. Si no hay imagen, el sitio muestra el dibujo de referencia con el pin.

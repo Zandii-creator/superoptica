@@ -4,7 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Models\SiteSettings;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -138,9 +138,9 @@ class ManageSiteSettings extends Page
                             ->label('Aviso de precios')
                             ->required()
                             ->maxLength(255),
-                        Textarea::make('privacy_notice')
+                        MarkdownEditor::make('privacy_notice')
                             ->label('Aviso de privacidad')
-                            ->rows(4)
+                            ->fileAttachments(false)
                             ->columnSpanFull(),
                     ]),
 

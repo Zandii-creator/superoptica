@@ -11,6 +11,11 @@
     <url>
         <loc>{{ route('store.index') }}</loc>
     </url>
+    @if ($hasPrivacyNotice)
+        <url>
+            <loc>{{ route('privacy.index') }}</loc>
+        </url>
+    @endif
     @foreach ($products as $product)
         <url>
             <loc>{{ route('products.show', $product) }}</loc>
