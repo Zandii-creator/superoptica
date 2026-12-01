@@ -318,7 +318,7 @@ try {
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan db:seed --force >> /home/dtaameri/superoptica-app/storage/logs/deploy.log 2>&1',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan optimize >> /home/dtaameri/superoptica-app/storage/logs/deploy.log 2>&1',
         '  6. En actualizaciones, borrar los .php de superoptica-app/bootstrap/cache antes de optimize.',
-        '  7. Activar programador de tareas estándar de Laravel (Opcional)',
+        '  7. Activar programador de tareas estándar de Laravel (Opcional). Ejecutar con Trabajos de cron (todo con *)',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan schedule:run >> /home/dtaameri/superoptica-app/storage/logs/scheduler.log 2>&1'
         '',
         'Este script no sube nada ni toca la base de datos.'
