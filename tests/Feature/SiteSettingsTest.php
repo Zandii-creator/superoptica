@@ -42,6 +42,37 @@ class SiteSettingsTest extends TestCase
         $this->assertSame('5355123456', SiteSettings::current()->whatsapp_number);
     }
 
+    public function test_social_links_identify_each_configured_network_with_an_icon(): void
+    {
+        $settings = SiteSettings::current();
+        $settings->update([
+            'instagram_url' => 'https://www.instagram.com/superoptica',
+            'facebook_url' => 'https://www.facebook.com/superoptica',
+        ]);
+
+        $links = SiteSettings::current()->socialLinks();
+
+        $this->assertSame([
+            ['label' => 'Instagram', 'url' => 'https://www.instagram.com/superoptica', 'icon' => 'instagram'],
+            ['label' => 'Facebook', 'url' => 'https://www.facebook.com/superoptica', 'icon' => 'facebook'],
+        ], $links);
+    }
+
+    public function test_social_links_skip_networks_without_url_and_keep_their_icon(): void
+    {
+        $settings = SiteSettings::current();
+        $settings->update([
+            'instagram_url' => 'https://www.instagram.com/superoptica',
+            'facebook_url' => null,
+        ]);
+
+        $links = SiteSettings::current()->socialLinks();
+
+        $this->assertSame([
+            ['label' => 'Instagram', 'url' => 'https://www.instagram.com/superoptica', 'icon' => 'instagram'],
+        ], $links);
+    }
+
     public function test_it_exposes_the_weekly_hours_with_closed_days_as_null(): void
     {
         $settings = SiteSettings::current();

@@ -80,13 +80,13 @@ class SiteSettings extends Model
     /**
      * Redes sociales configuradas; las vacias no generan enlace.
      *
-     * @return list<array{label: string, url: string}>
+     * @return list<array{label: string, url: string, icon: string}>
      */
     public function socialLinks(): array
     {
         $links = [
-            ['label' => 'Instagram', 'url' => $this->instagram_url],
-            ['label' => 'Facebook', 'url' => $this->facebook_url],
+            ['label' => 'Instagram', 'url' => $this->instagram_url, 'icon' => 'instagram'],
+            ['label' => 'Facebook', 'url' => $this->facebook_url, 'icon' => 'facebook'],
         ];
 
         return array_values(array_filter(

@@ -166,10 +166,11 @@
                         <li>
                             <a
                                 href="{{ \App\Support\WhatsApp::link('Hola, quiero información sobre los espejuelos.') }}"
-                                class="font-medium text-brand underline-offset-4 hover:underline"
+                                class="inline-flex items-center gap-2 font-medium text-brand underline-offset-4 hover:underline"
                                 rel="noopener"
                                 target="_blank"
                             >
+                                <x-contact-icon name="whatsapp" />
                                 Escríbenos por WhatsApp
                             </a>
                         </li>
@@ -177,7 +178,8 @@
 
                     @if ($settings->phoneUrl())
                         <li>
-                            <a href="{{ $settings->phoneUrl() }}" class="text-slate-700 underline-offset-4 hover:underline">
+                            <a href="{{ $settings->phoneUrl() }}" class="inline-flex items-center gap-2 text-slate-700 underline-offset-4 hover:underline">
+                                <x-contact-icon name="phone" />
                                 {{ $settings->phone_number }}
                             </a>
                         </li>
@@ -187,10 +189,11 @@
                         <li>
                             <a
                                 href="{{ $settings->telegramUrl() }}"
-                                class="text-slate-700 underline-offset-4 hover:underline"
+                                class="inline-flex items-center gap-2 text-slate-700 underline-offset-4 hover:underline"
                                 rel="noopener"
                                 target="_blank"
                             >
+                                <x-contact-icon name="telegram" />
                                 Telegram
                             </a>
                         </li>
@@ -200,10 +203,11 @@
                         <li>
                             <a
                                 href="{{ $link['url'] }}"
-                                class="text-slate-700 underline-offset-4 hover:underline"
+                                class="inline-flex items-center gap-2 text-slate-700 underline-offset-4 hover:underline"
                                 rel="noopener"
                                 target="_blank"
                             >
+                                <x-contact-icon :name="$link['icon']" />
                                 {{ $link['label'] }}
                             </a>
                         </li>
