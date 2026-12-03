@@ -399,3 +399,19 @@
         border-color: var(--color-line);
     }
 }
+
+/*
+ * Barras pasivas del carrusel del hero. Sin JavaScript o con movimiento
+ * reducido quedan neutras (vacías); el controlador las rellena por índice.
+ */
+[data-hero-carousel-bar] {
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform;
+}
+
+@media (max-width: 1023.98px) {
+    .page-hero--home {
+        --seam-fade: 2rem;
+    }
+}

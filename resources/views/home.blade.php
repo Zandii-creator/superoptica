@@ -8,22 +8,22 @@
         </div>
         <div class="fx-dust pointer-events-none" aria-hidden="true"></div>
 
-        <div class="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:items-center md:py-24">
+        <div class="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-0 px-0 pb-0 pt-0 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-10 lg:px-6 lg:py-24">
             <div>
-                <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-sky">
+                <p class="hidden items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-sky lg:inline-flex">
                     <span aria-hidden="true" class="h-2 w-2 rounded-full bg-sky"></span>
                     Ciego de Ávila, Cuba
                 </p>
 
-                <h1 class="mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
+                <h1 class="sr-only mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl lg:not-sr-only">
                     {{ $settings->heroTitle() }}
                 </h1>
 
-                <p class="mt-4 max-w-xl text-base leading-relaxed text-sky sm:text-lg">
+                <p class="mt-4 hidden max-w-xl text-base leading-relaxed text-sky sm:text-lg lg:block">
                     {{ $settings->heroSubtitle() }}
                 </p>
 
-                <div class="mt-8 flex flex-wrap gap-3">
+                <div class="mt-8 hidden flex-wrap gap-3 lg:flex">
                     <a href="{{ route('catalog.index') }}" class="btn-light">
                         Ver el catálogo
                     </a>
@@ -40,10 +40,74 @@
                     @endif
                 </div>
 
-                <p class="mt-5 text-sm text-sky/80">{{ $settings->currency_notice }}</p>
+                <p class="mt-5 hidden text-sm text-sky/80 lg:block">{{ $settings->currency_notice }}</p>
             </div>
 
-            <div class="relative mx-auto w-full max-w-sm">
+            <div class="relative lg:hidden" data-hero-carousel>
+                <div class="pointer-events-none absolute inset-x-0 top-4 z-10 flex gap-2 px-5" aria-hidden="true">
+                    <span class="h-0.5 flex-1 overflow-hidden rounded-full bg-white/25">
+                        <span class="block h-full w-full rounded-full bg-white" data-hero-carousel-bar></span>
+                    </span>
+                    <span class="h-0.5 flex-1 overflow-hidden rounded-full bg-white/25">
+                        <span class="block h-full w-full rounded-full bg-white" data-hero-carousel-bar></span>
+                    </span>
+                </div>
+
+                <div
+                    class="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    data-hero-carousel-track
+                    role="group"
+                    aria-roledescription="carrusel"
+                    aria-label="Accesos destacados de la óptica"
+                >
+                    <article
+                        class="flex shrink-0 basis-full snap-center select-none flex-col px-5 pb-10 pt-10"
+                        data-hero-carousel-panel
+                        role="group"
+                        aria-roledescription="diapositiva"
+                        aria-label="1 de 2"
+                    >
+                        <h2 class="font-display text-2xl font-bold leading-tight text-white sm:text-3xl">Catálogo</h2>
+
+                        <p class="mt-2 text-sm leading-relaxed text-sky sm:text-base">Espejuelos, monturas, lentes de contacto y líquidos disponibles en nuestra tienda de Ciego de Ávila. Filtra por marca, tipo o material para encontrar el modelo que buscas.</p>
+
+                        <div class="mt-auto flex justify-center pt-6">
+                            <a href="{{ route('catalog.index') }}" class="btn-light">Ver el catálogo</a>
+                        </div>
+                    </article>
+
+                    <article
+                        class="flex shrink-0 basis-full snap-center select-none flex-col px-5 pb-10 pt-10"
+                        data-hero-carousel-panel
+                        role="group"
+                        aria-roledescription="diapositiva"
+                        aria-label="2 de 2"
+                    >
+                        <h2 class="font-display text-2xl font-bold leading-tight text-white sm:text-3xl">Visítanos en Ciego de Ávila</h2>
+
+                        <p class="mt-2 text-sm leading-relaxed text-sky sm:text-base">Estamos en el centro de la ciudad. Puedes venir a probarte las monturas, consultar por un servicio o escribirnos antes de pasar.</p>
+
+                        <div class="mt-auto flex justify-center pt-6">
+                            @if ($settings->whatsapp_number)
+                                <a
+                                    href="{{ \App\Support\WhatsApp::link('Hola, quiero información sobre los espejuelos.') }}"
+                                    class="btn-light"
+                                    rel="noopener"
+                                    target="_blank"
+                                >
+                                    Consultar por WhatsApp
+                                </a>
+                            @else
+                                <a href="{{ route('store.index') }}" class="btn-light">
+                                    Ver horarios y cómo llegar
+                                </a>
+                            @endif
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="relative mx-auto hidden w-full max-w-sm lg:block">
                 <div class="absolute inset-6 rounded-full bg-azure/30 blur-3xl" aria-hidden="true"></div>
 
                 <div class="relative grid aspect-square place-items-center rounded-[2rem] border border-white/15 bg-white/5 shadow-2xl shadow-abyss/60 backdrop-blur-sm">
