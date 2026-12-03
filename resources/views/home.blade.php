@@ -15,7 +15,7 @@
                     Ciego de Ávila, Cuba
                 </p>
 
-                <h1 class="sr-only mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl lg:not-sr-only">
+                <h1 class="sr-only font-display text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl lg:not-sr-only lg:mt-5">
                     {{ $settings->heroTitle() }}
                 </h1>
 
