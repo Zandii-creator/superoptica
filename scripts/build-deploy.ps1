@@ -295,7 +295,7 @@ try {
 
     Write-Step 'Escribiendo el resumen del despliegue'
     $summary = @(
-        'Paquete de despliegue de SuperOptica 20 20',
+        'Paquete de despliegue de Super Optica 20 20',
         "Generado: $(Get-Date -Format 'yyyy-MM-dd HH:mm')",
         '',
         'Archivos:',
@@ -319,7 +319,7 @@ try {
         '     (Con cuidado: actualiza el usuario admin y datos base; define ADMIN_PASSWORD en produccion.)',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan optimize >> /home/dtaameri/superoptica-app/storage/logs/deploy.log 2>&1',
         '  6. En actualizaciones, borrar los .php de superoptica-app/bootstrap/cache antes de optimize.',
-        '  7. Activar programador de tareas estándar de Laravel (Opcional). Ejecutar con Trabajos de cron (todo en *)',
+        '  7. Activar programador de tareas estandar de Laravel (Opcional). Ejecutar con Trabajos de cron (todo en *)',
         '     /usr/local/bin/ea-php83 /home/dtaameri/superoptica-app/artisan schedule:run >> /home/dtaameri/superoptica-app/storage/logs/scheduler.log 2>&1'
         '',
         'Este script no sube nada ni toca la base de datos.'
