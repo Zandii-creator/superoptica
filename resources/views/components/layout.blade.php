@@ -13,7 +13,7 @@
     $canonicalUrl = $canonical ?: url()->current();
     $faviconUrl = $settings->favicon
         ? \Illuminate\Support\Facades\Storage::disk('public')->url($settings->favicon)
-        : '/favicon.svg';
+        : asset('favicon.svg');
     $faviconType = str_ends_with($faviconUrl, '.svg') ? 'image/svg+xml' : 'image/png';
 @endphp
 

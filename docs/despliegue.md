@@ -418,6 +418,8 @@ archivos. Antes de tener tablas, ese log acumula errores normales de tablas inex
 | No deja entrar en `/admin` y marca el campo de correo | Se escribió el nombre (`ADMIN_NAME`) en el campo de correo | Entra con el valor de `ADMIN_EMAIL`, que es el `email` de la tabla `users`; el nombre no sirve como usuario |
 | El formulario de `/admin` no responde o rechaza credenciales correctas | Livewire carga su JS desde `/livewire/...` en la raíz del dominio y da 404 | Deben existir `public_html/superoptica/vendor/livewire/` y `superoptica-app/public/vendor/livewire/manifest.json`; extrae los dos zip (el público sirve el JS y el de la app permite detectarlo) |
 | Tras enviar el login aparece un 404 en `https://DOMINIO/livewire/update` | Livewire genera la URL de actualización sin el subdirectorio | Sube `app/Providers/AppServiceProvider.php` actualizado; devuelve `url('/livewire/update')` y no requiere tocar `.env` |
+| Las fuentes dan 404 en `/fonts/...` y la página se ve con la tipografía del sistema | El CSS compilado pedía las fuentes con una ruta absoluta desde la raíz del dominio, fuera de `/superoptica` | Sube el zip público nuevo: el CSS de `public/build/assets` usa rutas relativas `../../fonts/...` que funcionan en la raíz y en el subdirectorio. No hace falta tocar `.env` |
+| El icono de la pestaña da 404 (`/favicon.svg`) | El favicon por defecto se enlazaba con ruta absoluta desde la raíz del dominio | Sube `resources/views/components/layout.blade.php` actualizado: ahora se genera con `asset('favicon.svg')` e incluye el subdirectorio |
 | `could not find driver` | Falta `pdo_mysql` | Actívalo en **Select PHP Version** → Extensiones |
 
 ## 8. Restricciones permanentes

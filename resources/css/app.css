@@ -10,7 +10,9 @@
     font-style: normal;
     font-weight: 400 700;
     font-display: swap;
-    src: url('/fonts/inter-latin-var.woff2') format('woff2');
+    /* Ruta relativa al CSS compilado (public/build/assets): asi funciona tanto en
+       la raiz del dominio como en /superoptica. Una ruta absoluta /fonts/... da 404. */
+    src: url('../../fonts/inter-latin-var.woff2') format('woff2');
 }
 
 @font-face {
@@ -18,7 +20,7 @@
     font-style: normal;
     font-weight: 500 700;
     font-display: swap;
-    src: url('/fonts/space-grotesk-latin-var.woff2') format('woff2');
+    src: url('../../fonts/space-grotesk-latin-var.woff2') format('woff2');
 }
 
 @theme {

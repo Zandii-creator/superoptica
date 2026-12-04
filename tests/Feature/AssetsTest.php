@@ -39,6 +39,19 @@ class AssetsTest extends TestCase
             ->assertDontSee('fonts.gstatic.com', false);
     }
 
+    public function test_the_font_urls_are_relative_so_they_load_when_the_site_lives_in_a_subdirectory(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+
+        foreach (['inter-latin-var.woff2', 'space-grotesk-latin-var.woff2'] as $font) {
+            $this->assertStringNotContainsString(
+                "url('/fonts/{$font}')",
+                $css,
+                "La fuente {$font} no puede usar una ruta absoluta: el sitio se publica en /superoptica.",
+            );
+        }
+    }
+
     public function test_the_identity_tokens_are_defined_in_the_stylesheet(): void
     {
         $css = file_get_contents(resource_path('css/app.css'));
@@ -57,11 +70,11 @@ class AssetsTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('<link rel="icon" href="/favicon.svg" type="image/svg+xml">', false);
+            ->assertSee('<link rel="icon" href="'.asset('favicon.svg').'" type="image/svg+xml">', false);
 
         $this->get('/catalogo')
             ->assertOk()
-            ->assertSee('rel="icon" href="/favicon.svg"', false);
+            ->assertSee('rel="icon" href="'.asset('favicon.svg').'"', false);
     }
 
     public function test_a_favicon_uploaded_from_the_panel_replaces_the_default_seal(): void
